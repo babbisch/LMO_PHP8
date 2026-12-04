@@ -151,7 +151,7 @@ function HTML_bigSpielerIcon($spieler, $htmlParameter = '', $alternative_text = 
  */
 function findImage($key, $path, $imgType, $imgSize, $htmlParameter = '', $alternative_text = '')
 {
-    $key = str_replace('/', '', $key);
+    $key = str_replace('/', '', (string)$key);
     if ($imgType == '.svg') {
         $imgSize == 'small' ? $htmlParameter .= ' width="24"' : $htmlParameter .= ' width="48"';
     }
