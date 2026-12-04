@@ -125,15 +125,15 @@ if ($_SESSION['lmouserok'] == 2) {
         }
         if ($show == $testshow) {
 ?> 
-          <div class="row">
+          <div class="row pb-1 align-items-center">
             <div class="col-4 text-end"><?php echo $text[322] ?></div>
             <div class="col-8"><input class="form-control" type="text" name="xadmin_name<?php echo $testshow ?>" size="26" maxlength="32" value="<?php echo $lmo_admin[0] ?>"></div>
           </div>
-          <div class="row">
+          <div class="row pb-1 align-items-center">
             <div class="col-4 text-end"><?php echo $text[323] ?></div>
             <div class="col-8"><input class="form-control" type="text" name="xadmin_pass<?php echo $show ?>" size="16" maxlength="32" value=""></div>
           </div>
-          <div class="row">
+          <div class="row pb-1 align-items-center">
             <div class="col-4 text-end"><?php echo $text[324] ?></div>
             <div class="col-8 form-field">
               <input class="radio" onClick="document.lmoedit<?php echo $show ?>.xadmin_erweitert<?php echo $show ?>.disabled=true" type="radio" name="xadmin_rang<?php echo $show ?>" value="2" <?php if ($lmo_admin[2] == 2) echo ' checked'; ?>> <?php echo $text[326] ?>
@@ -144,14 +144,14 @@ if ($_SESSION['lmouserok'] == 2) {
               <input class="radio" onClick="document.lmoedit<?php echo $show ?>.xadmin_erweitert<?php echo $show ?>.disabled=false" type="radio" name="xadmin_rang<?php echo $show ?>" value="1" <?php if ($lmo_admin[2] == 1) echo ' checked'; ?>> <?php echo $text[325] ?>
             </div>
           </div>
-          <div class="row">
+          <div class="row pb-1 align-items-center">
             <div class="col-8 offset-4 form-field">
               <input class="radio" type="checkbox" name="xadmin_erweitert<?php echo $show ?>" <?php if (isset($lmo_admin[4]) && $lmo_admin[4] == 1) echo ' checked'; ?> <?php if ($lmo_admin[2] == 2) echo ' disabled'; ?>> <?php echo $text[559] ?>
             </div>
           </div><?php
             if ($lmo_admin[2] == 1) {
 ?>
-          <div class="row">
+          <div class="row pb-1 align-items-center">
             <div class="col-8 offset-4" data-bs-toggle="tooltip" data-bs-title="<?php echo $text[398] ?>"> <?php echo $text[397] ?></div>
           </div><?php
                 $helfer_ligen = explode(',', $lmo_admin_data[$testshow][3]);
@@ -161,8 +161,8 @@ if ($_SESSION['lmouserok'] == 2) {
                     if (substr($file, -4) == '.l98') {
                         $ligenname = substr($file, 0, -4);
 ?>
-          <div class="row">
-            <div class="col-8 offset-4"><input class="check" type="checkbox" name="xhelfer_ligen<?php echo $show ?>[]" value="<?php echo $ligenname ?>"<?php if (in_array($ligenname, $helfer_ligen)) echo ' checked' ?>> <?php echo $titel ?></div>
+          <div class="row pb-1 align-items-center">
+            <div class="col-8 offset-4 form-field"><input class="check" type="checkbox" name="xhelfer_ligen<?php echo $show ?>[]" value="<?php echo $ligenname ?>"<?php if (in_array($ligenname, $helfer_ligen)) echo ' checked' ?>> <?php echo $titel ?></div>
           </div><?php
                     }
                 }

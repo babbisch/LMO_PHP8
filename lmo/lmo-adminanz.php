@@ -71,16 +71,16 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
         <input type="hidden" name="st" value="<?php echo $st; ?>">
         <div>
           <div class="row">
-            <div class="col"><strong><?php echo $text[340]; ?></strong></div>
+            <div class="col fw-bold"><?php echo $text[340]; ?></div>
           </div>
           <div class="row">
             <div class="col"><?php echo getMessage($text[561], TRUE); ?></div>
           </div>
-          <div class="row">
+          <div class="row align-items-center">
             <div class="col-5 text-end align-self-center"><?php echo $text[274]; ?></div>
             <div class="col-5"><input class="form-control w-4" type="number" name="xanzst" size="3" maxlength="3" value="<?php echo $anzst ?>"></div>
           </div>
-          <div class="row">
+          <div class="row align-items-center">
             <div class="col-5 text-end align-self-center"><?php echo $text[277]; ?></div>
             <div class="col-5"><input class="form-control w-4" type="number" name="xanzsp" size="2" maxlength="2" value="<?php echo $anzsp ?>"></div>
           </div>

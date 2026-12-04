@@ -365,16 +365,16 @@ if ($file != '') {
     }
     if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) {
         ?>
-               <?php echo $text[3] ?> <input class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xdatum1" tabindex="1" maxlength="10" value="<?php echo $datum1[$st - 1]; ?>" onChange="dolmoedit()">
-               <?php echo $text[4] ?> <input class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xdatum2" tabindex="2" maxlength="10" value="<?php echo $datum2[$st - 1]; ?>" onChange="dolmoedit()"><?php
+               <?php echo $text[3] ?> <input class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xdatum1" tabindex="1" maxlength="10" value="<?php echo $datum1[$st - 1]; ?>">
+               <?php echo $text[4] ?> <input class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xdatum2" tabindex="2" maxlength="10" value="<?php echo $datum2[$st - 1]; ?>"><?php
     }
     ?>
             </div>
             <div class="col-4 d-none lg:d-block"></div>
             <div class="col-1 lg:d-none"></div>
-            <div class="col-1 text-center d-none md:d-block"><acronym title="<?php echo $text[213] ?>"><i class="bi bi-chat-fill fg-success" style="font-size: 1.3rem;"></i></acronym></div>
-            <div class="col-1 text-center d-none md:d-block"><acronym title="<?php echo $text[112] ?>"><i class="bi bi-info-circle-fill fg-info" style="font-size: 1.3rem;"></i></acronym></div>
-            <div class="col-1 text-center d-none md:d-block"><acronym title="<?php echo $text[263] ?>"><i class="bi bi-box-arrow-up-right fg-warning" style="font-size: 1.3rem;"></i></acronym></div>
+            <div class="col-1 text-center d-none md:d-block"><i class="bi bi-chat-fill fg-success" data-bs-toggle="tooltip" data-bs-title="<?php echo $text[213]; ?>" style="font-size: 1.3rem;"></i></div>
+            <div class="col-1 text-center d-none md:d-block"><i class="bi bi-info-circle-fill fg-info" data-bs-toggle="tooltip" data-bs-title="<?php echo $text[112]; ?>" style="font-size: 1.3rem;"></i></div>
+            <div class="col-1 text-center d-none md:d-block"><i class="bi bi-box-arrow-up-right fg-warning" data-bs-toggle="tooltip" data-bs-title="<?php echo $text[263]; ?>" style="font-size: 1.3rem;"></i></div>
           </div><?php
     if ($lmtype != 0) {
         $anzsp = $anzteams;
@@ -408,7 +408,7 @@ if ($file != '') {
     for ($i = 0; $i < $anzsp; $i++) {
         if ($lmtype == 0) {
             ?>
-          <div class="row p-1"><?php
+          <div class="row p-1 align-items-center"><?php
             // if (isset($mterm[$st-1][$i]) && $mterm[$st-1][$i] !== "") {
             if (is_numeric($mterm[$st - 1][$i])) {
                 $dt = new DateTime();
@@ -555,7 +555,7 @@ if ($file != '') {
             for ($n = 0; $n < $modus[$st - 1]; $n++) {
                 if (($klfin == 1) && ($st == $anzst)) {
                     ?>
-          <div class="row">
+          <div class="row ">
             <div class="col"><?php if ($i == 1) {
                         echo '&nbsp;<br>';
                     }
@@ -563,7 +563,7 @@ if ($file != '') {
           </div><?php
                 }
                 ?>
-          <div class="row p-1"><?php
+          <div class="row p-1 align-items-center"><?php
                 if (is_numeric($mterm[$st - 1][$i][$n])) {
                     $dt = new DateTime();
                     $dt->setTimestamp((int) $mterm[$st - 1][$i][$n]);
@@ -658,7 +658,7 @@ if ($file != '') {
                 }
                 ?>
             </div>
-            <div class="col-1 align-top">vs.</div>
+            <div class="col-1 text-center">vs.</div>
             <div class="col-2 d-none xl:d-block"><?php
                 if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) {
                     ?>
@@ -760,7 +760,7 @@ if ($file != '') {
               </select>
             </div><?php
                 } ?>
-            <div class="col-1 d-none lg:d-block">
+            <div class="col-1 d-none lg:d-block text-center">
               <input id="n<?php echo $i . $n ?>" class="form-control" type="text" name="xmnote<?php echo $i . $n; ?>" size="2" maxlength="255" value="<?php echo htmlentities($mnote[$st - 1][$i][$n]); ?>" tabindex="<?php echo $i; ?>10"><?php
                 if (trim($mnote[$st - 1][$i][$n]) == '') {
                     ?>
@@ -768,7 +768,7 @@ if ($file != '') {
                 }
                 ?>
             </div>
-             <div class="col-1 d-none lg:d-block">
+             <div class="col-1 d-none lg:d-block text-center">
               <input id="s<?php echo $i . $n ?>" class="form-control" type="text" name="xmberi<?php echo $i . $n; ?>" size="10" maxlength="255" value="<?php echo htmlentities($mberi[$st - 1][$i][$n]); ?>" tabindex="<?php echo $i; ?>11"><?php
                 if (trim($mberi[$st - 1][$i][$n]) == '') {
                     ?>

@@ -88,25 +88,25 @@ if ($file != '') {
         <input type="hidden" name="st" value="<?php echo $st; ?>">
         <div>
           <div class="row pb-3">
-            <div class="col-4"><strong><?php echo $st . '. ' . $text[2]; ?></strong></div>
-            <div class="col-1"><strong><?php echo $text[33]; ?></strong></div>
-            <div class="col-1"><strong><?php echo $text[34]; ?></strong></div><?php
+            <div class="col-4 fw-bold"><?php echo $st . '. ' . $text[2]; ?></div>
+            <div class="col-1 fw-bold"><?php echo $text[33]; ?></div>
+            <div class="col-1 fw-bold"><?php echo $text[34]; ?></div><?php
     if ($hidr != 1) {
         ?>
-            <div class="col-1"><strong><?php echo $text[35]; ?></strong></div><?php
+            <div class="col-1 fw-bold"><?php echo $text[35]; ?></div><?php
     }
     ?>
-            <div class="col-1"><strong><?php echo $text[36]; ?></strong></div><?php
+            <div class="col-1 fw-bold"><?php echo $text[36]; ?></div><?php
     if ($tabpkt == 0) {
         ?>
-            <div class="col-1"><strong><?php echo $text[37] ?></strong></div><?php
+            <div class="col-1 fw-bold"><?php echo $text[37] ?></div><?php
     }
     ?>
-            <div class="col-1"><strong><?php echo $text[38]; ?></strong></div>
-            <div class="col-1"><strong><?php echo $text[39]; ?></strong></div><?php
+            <div class="col-1 fw-bold"><?php echo $text[38]; ?></div>
+            <div class="col-1 fw-bold"><?php echo $text[39]; ?></div><?php
     if ($tabpkt == 1) {
         ?>
-            <div class="col-1"><strong><?php echo $text[37] ?></strong></div><?php
+            <div class="col-1 fw-bold"><?php echo $text[37] ?></div><?php
     }
     ?>
           </div><?php
@@ -114,8 +114,8 @@ if ($file != '') {
     for ($x = 1; $x <= $anzteams; $x++) {
         $i = intval(substr($tab2[$x - 1], 34));
         if ($i == $favteam) {
-            $dummy = '<strong>';
-            $dumm2 = '</strong>';
+            $dummy = '';
+            $dumm2 = '';
         } else {
             $dummy = '';
             $dumm2 = '';
@@ -186,11 +186,11 @@ if ($file != '') {
             <div class="col-1"><?php echo $dummy . $nieder[$i] . $dumm2; ?></div><?php
         if ($tabpkt == 0) {
             ?>
-            <div class="col-1"><strong><?php echo applyFactor($punkte[$i], $pointsfaktor) ?></strong></div><?php
+            <div class="col-1"><?php echo applyFactor($punkte[$i], $pointsfaktor) ?></div><?php
             if ($minus == 2) {
                 ?>
-            <div class="col-1"><strong>:</strong></div>
-            <div class="col-1"><strong><?php echo applyFactor($negativ[$i], $pointsfaktor) ?></strong></div><?php
+            <div class="col-1">:</div>
+            <div class="col-1"><?php echo applyFactor($negativ[$i], $pointsfaktor) ?></div><?php
             }
         }
         ?>
@@ -198,13 +198,13 @@ if ($file != '') {
             <div class="col-1"><?php echo $dummy . applyFactor($dtore[$i], $goalfaktor) . $dumm2; ?></div><?php
         if ($tabpkt == 1) {
             ?>
-            <div class="col-1"><strong><?php echo applyFactor($punkte[$i], $pointsfaktor) ?><?php
+            <div class="col-1"><?php echo applyFactor($punkte[$i], $pointsfaktor) ?><?php
             if ($minus == 2) {
                 ?>
             :<?php echo applyFactor($negativ[$i], $pointsfaktor) ?><?php
             }
             ?>
-      </strong></div><?php
+      </div><?php
         }
         ?>
           </div><?php

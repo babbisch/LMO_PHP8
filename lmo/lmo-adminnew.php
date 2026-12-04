@@ -219,24 +219,24 @@ if ($newpage < 3) {
 }
 ?>
         <div>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col"><?php echo $text[246] . ' ' . ($newpage + 1) . ' ' . $text[259] . ' 4'; ?></div>
           </div><?php
 if ($newpage == 0) {
     ?>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col-6 text-end"><?php echo $text[244]; ?></div>
             <div class="col-auto"><?php echo $dirliga; ?></div>
             <div class="col-auto"><input class="form-control" type="text" name="xfile" maxlength="28" value="<?php echo $xfile; ?>" placeholder="noname"></div>
             <div class="col-auto">.l98</div>
           </div>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col-6 text-end"><?php echo $text[113]; ?></div>
-            <div class="col"><input class="form-control" type="text" name="xtitel" size="26rem" maxlength="60" value="<?php echo $xtitel; ?>" placeholder="No Name"></div>
+            <div class="col-3"><input class="form-control" type="text" name="xtitel" maxlength="60" value="<?php echo $xtitel; ?>" placeholder="No Name"></div>
           </div>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col-6 text-end"><?php echo $text[174]; ?></div>
-            <div class="col"><select class="form-control" name="xtype" ><?php echo '<option value="0"';
+            <div class="col-2"><select class="form-control w-8" name="xtype" ><?php echo '<option value="0"';
     if ($xtype == 0) {
         echo ' selected';
     }
@@ -251,24 +251,24 @@ if ($newpage == 0) {
 if ($newpage == 1) {
     if ($xtype == 0) {
         ?>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col text-end"><?php echo $text[271]; ?></div>
-            <div class="col"><input class="form-control" type="number" name="xteams" style="width: 4rem;" maxlength="2" value="18"></div>
+            <div class="col"><input class="form-control w-4" type="number" name="xteams" maxlength="2" value="18"></div>
           </div>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col text-end"><?php echo $text[274]; ?></div>
-            <div class="col"><input class="form-control" type="number" name="xanzst" style="width: 4rem;" maxlength="3" value="34"></div>
+            <div class="col"><input class="form-control w-4" type="number" name="xanzst" maxlength="3" value="34"></div>
           </div>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col text-end"><?php echo $text[277]; ?></div>
-            <div class="col"><input class="form-control" type="number" name="xanzsp" style="width: 4rem;" maxlength="2" value="9"></div>
+            <div class="col"><input class="form-control w-4" type="number" name="xanzsp" maxlength="2" value="9"></div>
           </div><?php
     } else {
         ?>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col text-end"><?php echo $text[271]; ?></div>
             <div class="col">
-              <select class="form-control" name="xteams" ><?php if ($xteams == '') {
+              <select class="form-control w-4" name="xteams" ><?php if ($xteams == '') {
             $xteams = 16;
         }
         for ($i = 2; $i < 129; $i = $i * 2) {
@@ -291,7 +291,7 @@ if ($newpage == 1) {
 if ($newpage == 2) {
     if ($xtype == 0) {
         ?>
-          <div class="row pb-1">
+          <div class="row align-items-center pb-1">
             <div class="col text-end"><?php echo $text[284]; ?></div>
             <div class="col form-field">
               <input type="radio" class="radio" name="xprogram" value="none"<?php if ($xprogram == 'none') { echo ' checked'; } ?> > <?php echo $text[286]; ?><br><br>
@@ -320,10 +320,10 @@ if ($newpage == 2) {
     } else {
         for ($i = 1; $i <= $xanzst; $i++) {
 ?>
-          <div class="row">
+          <div class="row align-items-center pb-1">
             <div class="col text-end"><?php echo $text[351] . ' ' . $i; ?></div>
             <div class="col">
-              <select class="form-control" name="xmod<?php echo $i; ?>" >
+              <select class="form-control w-12" name="xmod<?php echo $i; ?>" >
                 <option value="1"<?php if ($xmodus[$i - 1] == 1) { echo ' selected'; } ?>><?php echo $text[353] ?></option>
                 <option value="2"<?php if ($xmodus[$i - 1] == 2) { echo ' selected'; } ?>><?php echo $text[354] ?></option>
                 <option value="3"<?php if ($xmodus[$i - 1] == 3) { echo ' selected'; } ?>><?php echo $text[355] ?></option>

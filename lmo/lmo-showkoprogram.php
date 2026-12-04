@@ -27,7 +27,7 @@ if ($file != '') {
     ?>
 <div id="showkoprogram">
   <div class="row">
-    <div class="col-1">
+    <div class="col-1 text-end">
     <?php
     for ($i = 1; $i <= floor($anzteams / 2); $i++) {
         if ($i != $selteam) {
@@ -43,7 +43,7 @@ if ($file != '') {
     }
     ?>
     </div>
-    <div class="col-10">
+    <div class="col-10 2xl:col-9">
       <div class="container" id="koprogram">
       <?php
     if ($selteam == 0) {
@@ -166,7 +166,7 @@ if ($file != '') {
                                 $dmn1 = datefmt_format($fmt, $dt->setTimeStamp((int) $mterm[$j][$i][$n]));
                             }
                         }
-                        echo "<div class='col-2'>" . applyFactor($goala[$j][$i][$n], $goalfaktor);
+                        echo "<div class='col-1'>" . applyFactor($goala[$j][$i][$n], $goalfaktor);
                         ?> : <?php echo applyFactor($goalb[$j][$i][$n], $goalfaktor); ?> <?php echo $mspez[$j][$i][$n]; ?><?php
                         if ($modus[$j] == 1)
                             echo "</div><div class='col-2'>";
@@ -174,8 +174,8 @@ if ($file != '') {
                         $lmo_teamaicon = '';
                         $lmo_teambicon = '';
                         if ($urlb == 1 || $mnote[$j][$i][$n] != '') {
-                            $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " style='vertical-align: middle;' title='$teama[$i]'");
-                            $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " style='vertical-align: middle;' title='$teamb[$i]'");
+                            $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " style='vertical-align: middle;' title='$teama[$j][$i]'");
+                            $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " style='vertical-align: middle;' title='$teamb[$j][$i]'");
                         }
                         /** Spielbericht verlinken */
                         if ($urlb == 1) {

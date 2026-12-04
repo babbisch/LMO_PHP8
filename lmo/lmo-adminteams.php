@@ -207,16 +207,6 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
 <?php
     }
 ?>
-<?php
-    if ($lmtype == 0) {
-        /** Titel Notiz */
-        ?>
-            <div class="col-auto"><i class="bi bi-info-circle-fill fg-info" style="font-size: 1.3rem;"></i></div>
-<?php
-    }
-    /** Titel Homepage */
-    ?>
-            <div class="col-auto"><i class="bi bi-box-arrow-up-right fg-warning" style="font-size: 1.3rem;"></i></div>
           </div>
 <?php
     /** Mannschaftsnamen */
@@ -266,7 +256,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
 <?php
             if (trim($teamn[$i]) == '') {
 ?>
-              <script type="text/javascript">document.getElementById('n<?php echo $i ?>').style.display='none';document.write('<a href="#" class="none" onClick="this.style.display=\'none\';document.getElementById(\'n<?php echo $i ?>\').style.display=\'inline\';return false;">+</a>');</script>
+              <script type="text/javascript">document.getElementById('n<?php echo $i ?>').style.display='none';document.write('<a href="#" class="none" data-bs-toggle="tooltip" data-bs-title="<?php echo $text[404]; ?>" onClick="this.style.display=\'none\';document.getElementById(\'n<?php echo $i ?>\').style.display=\'inline\';return false;">+</a>');</script>
 <?php
             }
             ?>             
@@ -280,7 +270,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
 <?php
         if (trim($teamu[$i]) == '') {
             ?>
-              <script type="text/javascript">document.getElementById('h<?php echo $i ?>').style.display='none';document.write('<a href="#" class="none" onClick="this.style.display=\'none\';document.getElementById(\'h<?php echo $i ?>\').style.display=\'inline\';return false;">+</a>');</script>
+              <script type="text/javascript">document.getElementById('h<?php echo $i ?>').style.display='none';document.write('<a href="#" class="none" data-bs-toggle="tooltip" data-bs-title="<?php echo $text[129]; ?>" onClick="this.style.display=\'none\';document.getElementById(\'h<?php echo $i ?>\').style.display=\'inline\';return false;">+</a>');</script>
 <?php
         }
         ?>
@@ -290,8 +280,8 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
             /** Mannschaft löschen */
             ?>
             <div class="col-auto">
-              <button type="button" class="btn-solid btn-sm theme-danger" data-bs-toggle="dialog" data-bs-target="#delteam<?php echo $i?>" title="<?php echo $text[334]; ?>"><i class="bi bi-trash"></i></button>
-              <dialog class="dialog" id="delteam<?php echo $i?>">
+              <button type="button" class="btn-solid btn-sm theme-danger" data-bs-toggle="dialog" data-bs-target="#delteam<?php echo $i; ?>"><i class="bi bi-trash"></i></button>
+              <dialog class="dialog" id="delteam<?php echo $i; ?>">
                 <div class="dialog-header">
                   <h1 class="dialog-title"><?php echo $text[334]; ?></h1>
                   <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
@@ -300,7 +290,6 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
                   <p><?php echo $text[332]; ?></p>
                 </div>
                 <div class="dialog-footer">
-                  <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog"><?php echo $text[347]; ?></button>
                   <a href='<?php echo $addz . $i; ?>' type="button" class="btn-solid theme-danger"><?php echo $text[82]; ?></a>
                 </div>
               </dialog>
