@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow" />
 <title><!--Titel--></title>
 <!--Stylesheet-->
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" crossorigin="anonymous">
 <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.min.css" >
 </head>
 <body>
@@ -45,6 +45,6 @@
     </div>
   </div>
   <!-- JavaScript Bundle with Popper -->
-   <script type="module" src="//cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+   <script type="module" src="//cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
