@@ -219,67 +219,50 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                                     break;
                             }
                         } else {
-                            if ($schl == 'KlFin') {
+                            if ($schl == 'KlFin')
                                 $klfin = $wert;
-                            }
-                            if ($schl == 'playdown') {
+                            if ($schl == 'playdown')
                                 $playdown = $wert;
-                            }
-                            if ($schl == 'playoffmode') {
+                            if ($schl == 'playoffmode')
                                 $playoffmode = $wert;
-                            }
                         }
                     }
                     $daten[] = "$sekt|$schl|$wert|EOL";
                 }
             }
 
-            if (!isset($st)) {
+            if (!isset($st))
                 $st = 1;
-            }
-            if (!isset($stx)) {
+            if (!isset($stx))
                 $stx = 1;
-            }
-            if (!isset($ergebnis)) {
+            if (!isset($ergebnis))
                 $ergebnis = 1;
-            }
-            if (!isset($plan)) {
+            if (!isset($plan))
                 $plan = 1;
-            }
-            if (!isset($mittore)) {
+            if (!isset($mittore))
                 $mittore = 1;
-            }
-            if (!isset($favteam)) {
+            if (!isset($favteam))
                 $favteam = 0;
-            }
-            if (!isset($selteam)) {
+            if (!isset($selteam))
                 $selteam = 0;
-            }
-            if (!isset($stat1)) {
+            if (!isset($stat1))
                 $stat1 = 0;
-            }
-            if (!isset($stat2)) {
+            if (!isset($stat2))
                 $stat2 = 0;
-            }
-            if (($stat1 > 0) && ($stat1 == $stat2)) {
+            if (($stat1 > 0) && ($stat1 == $stat2))
                 $stat2 = 0;
-            }
             if (($stat1 == 0) && ($stat2 > 0)) {
                 $stat1 = $stat2;
                 $stat2 = 0;
             }
-            if (!isset($lmvers)) {
+            if (!isset($lmvers))
                 $lmvers = 'k.A.';
-            }
-            if (!isset($titel)) {
+            if (!isset($titel))
                 $titel = 'No Name';
-            }
-            if (!isset($dats)) {
+            if (!isset($dats))
                 $dats = 1;
-            }
-            if (!isset($datm)) {
+            if (!isset($datm))
                 $datm = 0;
-            }
             if (!isset($datc)) {
                 if ((isset($dats)) || (isset($datm))) {
                     $datc = 1;
@@ -287,121 +270,83 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                     $datc = 0;
                 }
             }
-            if ((!isset($dats)) || (!isset($datm))) {
+            if ((!isset($dats)) || (!isset($datm)))
                 $datc = 0;
-            }
-            if (!isset($datf)) {
+            if (!isset($datf))
                 $datf = $defdateformat;
-            }
-            if (!isset($urlt)) {
+            if (!isset($urlt))
                 $urlt = 1;
-            }
-            if (!isset($urlb)) {
+            if (!isset($urlb))
                 $urlb = 0;
-            }
-            if (!isset($stats)) {
+            if (!isset($stats))
                 $stats = 0;
-            }
-            if (!isset($goalfaktor) || $goalfaktor == '') {
+            if (!isset($goalfaktor) || $goalfaktor == '')
                 $goalfaktor = 1;
-            }
-            if (!isset($pointsfaktor) || $pointsfaktor == '') {
+            if (!isset($pointsfaktor) || $pointsfaktor == '')
                 $pointsfaktor = 1;
-            }
-            if (!isset($enablegamesort)) {
+            if (!isset($enablegamesort))
                 $enablegamesort = 1;
-            }
-            if (!isset($icon)) {
+            if (!isset($icon))
                 $icon = '';
-            }
             if ($lmtype == 0) {
-                if (!isset($kurve)) {
+                if (!isset($kurve))
                     $kurve = 1;
-                }
-                if (!isset($kreuz)) {
+                if (!isset($kreuz))
                     $kreuz = 1;
-                }
-                if (!isset($tabelle)) {
+                if (!isset($tabelle))
                     $tabelle = 1;
-                }
-                if (!isset($ligastats)) {
+                if (!isset($ligastats))
                     $ligastats = 1;
-                }
-                if (!isset($anzteams)) {
+                if (!isset($anzteams))
                     $anzteams = 18;
-                }
-                if (!isset($anzsp)) {
+                if (!isset($anzsp))
                     $anzsp = floor($anzteams / 2);
-                }
-                if (!isset($anzst)) {
+                if (!isset($anzst))
                     $anzst = floor($anzteams * ($anzteams - 1) / $anzsp);
-                }
-                if (!isset($hands)) {
+                if (!isset($hands))
                     $hands = 0;
-                }
-                if (!isset($hidr)) {
+                if (!isset($hidr))
                     $hidr = 0;
-                }
-                if (!isset($onrun)) {
+                if (!isset($onrun))
                     $onrun = 0;
-                }
-                if (!isset($kegel)) {
+                if (!isset($kegel))
                     $kegel = 0;
-                }
-                if (!isset($minus)) {
+                if (!isset($minus))
                     $minus = 1;
-                }
-                if (!isset($pns)) {
+                if (!isset($pns))
                     $pns = 3;
-                }
-                if (!isset($pnu)) {
+                if (!isset($pnu))
                     $pnu = 1;
-                }
-                if (!isset($pnn)) {
+                if (!isset($pnn))
                     $pnn = 0;
-                }
-                if (!isset($pxs)) {
+                if (!isset($pxs))
                     $pxs = 0;
-                }
-                if (!isset($pxu)) {
+                if (!isset($pxu))
                     $pxu = 0;
-                }
-                if (!isset($pxn)) {
+                if (!isset($pxn))
                     $pxn = 0;
-                }
-                if (!isset($pps)) {
+                if (!isset($pps))
                     $pps = 0;
-                }
-                if (!isset($ppu)) {
+                if (!isset($ppu))
                     $ppu = 0;
-                }
-                if (!isset($ppn)) {
+                if (!isset($ppn))
                     $ppn = 0;
-                }
-                if (!isset($champ)) {
+                if (!isset($champ))
                     $champ = 1;
-                }
-                if (!isset($anzcl)) {
+                if (!isset($anzcl))
                     $anzcl = 1;
-                }
-                if (!isset($anzck)) {
+                if (!isset($anzck))
                     $anzck = 2;
-                }
-                if (!isset($anzuc)) {
+                if (!isset($anzuc))
                     $anzuc = 2;
-                }
-                if (!isset($anzar)) {
+                if (!isset($anzar))
                     $anzar = 0;
-                }
-                if (!isset($anzab)) {
+                if (!isset($anzab))
                     $anzab = 3;
-                }
-                if (!isset($namepkt)) {
+                if (!isset($namepkt))
                     $namepkt = '';
-                }
-                if (!isset($nametor)) {
+                if (!isset($nametor))
                     $nametor = '';
-                }
                 if ($namepkt != '') {
                     $text[37] = $namepkt;
                 } else {
@@ -412,22 +357,17 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                 } else {
                     $nametor = $text[38];
                 }
-                if (!isset($einhinrueck)) {
+                if (!isset($einhinrueck))
                     $einhinrueck = 1;
-                }
-                if (!isset($einheimausw)) {
+                if (!isset($einheimausw))
                     $einheimausw = 1;
-                }
             } else {
-                if (!isset($anzteams)) {
+                if (!isset($anzteams))
                     $anzteams = 16;
-                }
-                if (!isset($klfin)) {
+                if (!isset($klfin))
                     $klfin = 0;
-                }
-                if (empty($playdown)) {
+                if (empty($playdown))
                     $playdown = 0;
-                }
                 $anzsp = floor($anzteams / 2);
                 $anzst = strlen(decbin($anzteams - 1));
                 $spez = 1;
@@ -438,12 +378,10 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
             $teamk = array_pad($array, $anzteams + 2, '');
             $teamu = array_pad($array, $anzteams + 2, '');
             $teamn = array_pad($array, $anzteams + 2, '');
-            if (!isset($nticker)) {
+            if (!isset($nticker))
                 $nticker = 0;
-            }
-            if ($nticker == 1) {
+            if ($nticker == 1)
                 $nlines = array();
-            }
             if ($lmtype == 0) {
                 $strafp = array_pad(array('0'), 116, '0');
                 $strafm = array_pad(array('0'), 116, '0');
@@ -514,19 +452,14 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
             $teamk[0] = '___';  // $a=mictime();
             for ($i = 1; $i <= count($daten); $i++) {
                 $dum = explode('|', $daten[$i - 1]);
-                if (($dum[0] == 'News') && ($dum[1] != 'NC')) {
+                if (($dum[0] == 'News') && ($dum[1] != 'NC'))
                     $nlines[] = stripslashes($dum[2]);
-                }
-
-                if ($dum[0] == 'Teams') {
+                if ($dum[0] == 'Teams')
                     $teams[$dum[1]] = stripslashes($dum[2]);
-                }
-                if ($dum[0] == 'Teamm') {
+                if ($dum[0] == 'Teamm')
                     $teamm[$dum[1]] = stripslashes($dum[2]);
-                }
-                if ($dum[0] == 'Teamk') {
+                if ($dum[0] == 'Teamk')
                     $teamk[$dum[1]] = stripslashes($dum[2]);
-                }
                 $op1 = substr($dum[0], 0, 4);
                 $op2 = substr($dum[0], 0, 5);
                 $op3 = ((int) substr($dum[0], 5) - 1);
@@ -556,12 +489,10 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                                 break;  // Hack-Straftore
                         }
                     }
-                    if ($dum[1] == 'URL') {
+                    if ($dum[1] == 'URL')
                         $teamu[$op5] = $dum[2];
-                    }
-                    if ($dum[1] == 'NOT') {
+                    if ($dum[1] == 'NOT')
                         $teamn[$op5] = $dum[2];
-                    }
                 }
 
                 if (!isset($lmo_only_st) || ($lmo_only_st == true && $op3 == $st - 1)) {  // nur der benötigte Spieltag wird eingelesen
@@ -623,9 +554,8 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                                     }
                                     break;
                                 case 'ET':
-                                    if ($dum[2] == 3) {
+                                    if ($dum[2] == 3)
                                         $msieg[$op3][$op4] = 3;
-                                    }
                                     break;
                                 case 'NT':
                                     $mnote[$op3][$op4] = $dum[2];
@@ -641,9 +571,8 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                                     break;
                             }
                         } else {
-                            if ($dum[1] == 'MO') {
+                            if ($dum[1] == 'MO')
                                 $modus[$op3] = $dum[2];
-                            }
                             switch ($op8) {
                                 case 'GA':
                                     $goala[$op3][$op6][$op7] = $dum[2];
@@ -686,9 +615,8 @@ if (!empty($file) && file_exists(PATH_TO_LMO . '/' . $dirliga . $file) && check_
                             }
                         }
                     }
-                    if (!isset($handp[$op3])) {
+                    if (!isset($handp[$op3]))
                         $handp[$op3] = '0';
-                    }
                 }
             }
             if (!empty($datum1[$op3])) {
