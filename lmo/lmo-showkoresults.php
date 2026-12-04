@@ -19,6 +19,62 @@
  *
  * $Id$
  */
+
+function showTeam($sidel, $sider, $c) {
+    global $color, $plan, $goalfaktor, $favteam, $addp;
+    global $teama, $teamb, $teams, $goala, $goalb, $mspez;
+    global $st, $i, $n;
+    $return = $heim1 = $heim2 = $gast1 = $gast2 = $color = '';
+
+    // Team A
+    if ($c == 1) {
+        $color = 'fg-success';
+    } elseif ($c == 2) {
+        $color = 'fg-danger';
+    }
+    if ($plan == 1) {
+        $heim1 = '<a href="' . $addp . ${'team' . $sidel}[$st - 1][$i] . '" class="' . $color . "\" data-bs-toggle='tooltip' data-bs-placement='top' title=\"" . $text[269] . '">';
+    }
+    if (($favteam > 0) && ($favteam == ${'team' . $sidel}[$st - 1][$i])) {
+        $heim1 .= '<strong>';
+    }
+    if (($favteam > 0) && ($favteam == ${'team' . $sidel}[$st - 1][$i])) {
+        $heim2 = '</strong>';
+    }
+    if ($plan == 1) {
+        $heim2 .= '</a>';
+    }
+    $return .= "<div class='col-2 text-end d-none xl:d-block'>" . $heim1 . $teams[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sidel}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
+    $return .= "<div class='col-2 text-end xl:d-none'>" . $heim1 . $teamk[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '</div>';
+
+    // Team B
+    if ($c == 2) {
+        $color = 'fg-success';
+    } elseif ($c == 1) {
+        $color = 'fg-danger';
+    }
+    if ($plan == 1) {
+        $gast1 = '<a href="' . $addp . ${'team' . $sider}[$st - 1][$i] . '" class="' . $color . "\" data-bs-toggle='tooltip' data-bs-placement='top' title=\"" . $text[269] . '">';
+    }
+    if (($favteam > 0) && ($favteam == ${'team' . $sider}[$st - 1][$i])) {
+        $gast1 .= '<strong>';
+    }
+    if (($favteam > 0) && ($favteam == ${'team' . $sider}[$st - 1][$i])) {
+        $gast2 = '</strong>';
+    }
+    if ($plan == 1) {
+        $gast2 .= '</a>';
+    }
+    $return .= "<div class='col-2 d-none xl:d-block'>" . $gast1 . $teams[${'team' . $sider}[$st - 1][$i]] . $gast2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sider}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
+    $return .= "<div class='col-2 xl:d-none'>" . $gast1 . $teamk[${'team' . $sider}[$st - 1][$i]] . $gast2 . '</div>';
+
+    // Results
+    $return .= "<div class='col-1 d-none xl:d-block'>" . applyFactor(${'goal' . $sidel}[$st - 1][$i][$n], $goalfaktor) . ' : ' . applyFactor(${'goal' . $sider}[$st - 1][$i][$n], $goalfaktor) . ' ' . $mspez[$st - 1][$i][$n] . '</div>';
+    $return .= "<div class='col-3 xl:d-none'>" . applyFactor(${'goal' . $sidel}[$st - 1][$i][$n], $goalfaktor) . ' : ' . applyFactor(${'goal' . $sider}[$st - 1][$i][$n], $goalfaktor) . ' ' . $mspez[$st - 1][$i][$n] . '</div>';
+
+    return $return;
+}
+    
 if ($file != '') {
     $addp = $_SERVER['PHP_SELF'] . '?action=program&amp;file=' . $file . '&amp;selteam=';
     $addr = $_SERVER['PHP_SELF'] . '?action=results&amp;file=' . $file . '&amp;st=';
@@ -35,7 +91,7 @@ if ($file != '') {
   <div class="row">
     <div class="col text-center"><?php include (PATH_TO_LMO . '/lmo-spieltagsmenu.php'); ?></div>
   </div>
-  <div class="row">
+  <div class="row text-center">
     <div class="col p-2">
       <strong><?php
     if ($st == $anzst) {
@@ -88,80 +144,39 @@ if ($file != '') {
                         $dum1 = $dum2 = '';
                     }
 ?>
-          <div class="col-2 text-end d-none xl:d-block"><?php echo $dum1; ?></div>
+          <div class="col-2 offset-2 text-end d-none xl:d-block"><?php echo $dum1; ?></div>
           <div class="col-2 text-end xl:d-none"><?php echo $dum2; ?></div><?php
                 }
                 if ($n == 0) {
                     $m1 = array($goala[$st - 1][$i][0], $goala[$st - 1][$i][1], $goala[$st - 1][$i][2], $goala[$st - 1][$i][3], $goala[$st - 1][$i][4], $goala[$st - 1][$i][5], $goala[$st - 1][$i][6]);
                     $m2 = array($goalb[$st - 1][$i][0], $goalb[$st - 1][$i][1], $goalb[$st - 1][$i][2], $goalb[$st - 1][$i][3], $goalb[$st - 1][$i][4], $goalb[$st - 1][$i][5], $goalb[$st - 1][$i][6]);
                     $m = gewinn($st - 1, $i, $modus[$st - 1], $m1, $m2);
-                    if ($m == 1) {
-                        $color = 'fg-success';
-                    } elseif ($m == 2) {
-                        $color = 'fg-danger';
+                }
+                switch ($m) {
+                    case 1:
+                        $rm = 2;
+                        break;
+                    case 2:
+                        $rm = 1;
+                        break;
+                    default:
+                        $rm = 0;
+                }
+                if ($modus[$st - 1] < 4 || $playoffmode == 0) {
+                    if ($n % 2 == 0) {
+                        echo showTeam('a', 'b', $m);
                     } else {
-                        $color = '';
+                        echo showTeam('b', 'a', $rm);
                     }
-                    if ($plan == 1) {
-                        $heim1 = '<a href="' . $addp . $teama[$st - 1][$i] . '" class="' . $color . '" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $text[269] . '">';
-                    }
-                    if (($favteam > 0) && ($favteam == $teama[$st - 1][$i])) {
-                        $heim1 .= '<strong>';
-                    }
-                    if (($favteam > 0) && ($favteam == $teama[$st - 1][$i])) {
-                        $heim2 = '</strong>';
-                    }
-                    if ($plan == 1) {
-                        $heim2 .= '</a>';
-                    }
-?>
-          <div class="col-3 text-end d-none xl:d-block"><?php
-                    echo $heim1 . $teams[$teama[$st - 1][$i]] . $heim2;
-                    echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], " title='" . $teams[$teama[$st - 1][$i]] . "' width='24'") . '&nbsp;';
-?>
-          </div>
-          <div class="col-2 text-end xl:d-none"><?php
-                    echo $heim1 . $teamk[$teama[$st - 1][$i]] . $heim2;
-?>
-          </div>
-          <?php
-                    if ($m == 2) {
-                        $color = 'fg-success';
-                    } elseif ($m == 1) {
-                        $color = 'fg-danger';
+                }
+                if (($modus[$st - 1] == 5 || $modus[$st - 1] == 7) && $playoffmode == 1) {
+                    if (($n < 2) || ($n > 3 && $n % 2 == 0)) {
+                        echo showTeam('a', 'b', $m);
                     } else {
-                        $color = '';
+                        echo showTeam('b', 'a', $rm);
                     }
-                    if ($plan == 1) {
-                        $gast1 = '<a href="' . $addp . $teamb[$st - 1][$i] . '" class="' . $color . '" data-bs-toggle="tooltip" data-bs-placement="top" title="' . $text[269] . '">';
-                    }
-                    if (($favteam > 0) && ($favteam == $teamb[$st - 1][$i])) {
-                        $gast1 .= '<strong>';
-                    }
-                    if (($favteam > 0) && ($favteam == $teamb[$st - 1][$i])) {
-                        $gast2 = '</strong>';
-                    }
-                    if ($plan == 1) {
-                        $gast2 .= '</a>';
-                    }
-?>
-          <div class="col-3 d-none xl:d-block"><?php
-                    echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], " title='" . $teams[$teamb[$st - 1][$i]] . "' width='24'") . '&nbsp;';
-                    echo $gast1 . $teams[$teamb[$st - 1][$i]] . $gast2;
-?>
-          </div>
-          <div class="col-2 xl:d-none"><?php
-                    echo $gast1 . $teamk[$teamb[$st - 1][$i]] . $gast2;
-?>
-          </div><?php
-                } else {
-?>
-          <div class="col-6 d-none xl:d-block"></div>
-          <div class="col-4 xl:d-none"></div><?php
                 }
 ?>
-          <div class="col-1 d-none xl:d-block"><?php echo applyFactor($goala[$st - 1][$i][$n], $goalfaktor); ?> : <?php echo applyFactor($goalb[$st - 1][$i][$n], $goalfaktor); ?> <?php echo $mspez[$st - 1][$i][$n]; ?></div>
-          <div class="col-3 xl:d-none"><?php echo applyFactor($goala[$st - 1][$i][$n], $goalfaktor); ?> : <?php echo applyFactor($goalb[$st - 1][$i][$n], $goalfaktor); ?> <?php echo $mspez[$st - 1][$i][$n]; ?></div>
           <div class="col-2"><?php
                 /** Mannschaftsicons finden */
                 $lmo_teamaicon = '';
