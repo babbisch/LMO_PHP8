@@ -585,6 +585,10 @@
 702=avg.
 703=avgusta
 704=sl_SL
+800=Playoff-Modus Best of 3/5/7
+801=Playoff-Modus Best of 3/5/7
+802=H, A, H, (A, H, (A, H))
+803=H, H, A, A, H, (A, H)
 1000=serija
 1001=Zmagal
 1002=Neporažen

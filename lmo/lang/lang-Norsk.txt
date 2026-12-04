@@ -585,6 +585,10 @@
 702=aug.
 703=august
 704=no_NO
+800=Playoff-Modus Best of 3/5/7
+801=Playoff-Modus Best of 3/5/7
+802=H, B, H, (B, H, (B, H))
+803=H, H, B, B, H, (B, H)
 1000=serie
 1001=Vunnet
 1002=Ubeseiret

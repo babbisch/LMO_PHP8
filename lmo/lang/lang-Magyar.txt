@@ -585,6 +585,10 @@
 702=aug.
 703=augusztus
 704=hu_HU
+800=Playoff-Modus Best of 3/5/7
+801=Playoff-Modus Best of 3/5/7
+802=H, V, H, (V, H, (V, H))
+803=H, H, V, V, H, (V, H)
 1000=sorozat
 1001=Nyert
 1002=Veretlen

@@ -585,6 +585,10 @@
 702=Aug.
 703=August
 704=en-US
+800=Playoff-Modus Best of 3/5/7
+801=Playoff-Modus Best of 3/5/7
+802=H, A, H, (A, H, (A, H))
+803=H, H, A, A, H, (A, H)
 1000=Series
 1001=won
 1002=not lost

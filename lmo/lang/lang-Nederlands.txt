@@ -585,6 +585,10 @@
 702=Aug.
 703=augustus
 704=nl_NL
+800=Playoff-Modus Best of 3/5/7
+801=Playoff-Modus Best of 3/5/7
+802=T, U, T, (U, T, (T, U))
+803=T, T, U, U, T, (U, T)
 1000=reeks
 1001=Won
 1002=Ongeslagen

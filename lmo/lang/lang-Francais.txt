@@ -585,6 +585,10 @@
 702=Ao.
 703=Août
 704=fr_FR
+800=Playoff-Modus Best of 3/5/7
+801=Playoff-Modus Best of 3/5/7
+802=D, E, D, (E, D, (E, D))
+803=D, D, E, E, D, (E, D)
 1000=series
 1001=victoire
 1002=invaincu
