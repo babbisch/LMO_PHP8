@@ -32,6 +32,7 @@ if ($file != '') {
                     }
                     $goalfaktor = isset($_POST['xgoalfaktor']) && is_numeric($_POST['xgoalfaktor']) ? $_POST['xgoalfaktor'] : $goalfaktor;
                     $pointsfaktor = isset($_POST['xpointsfaktor']) && is_numeric($_POST['xpointsfaktor']) ? $_POST['xpointsfaktor'] : $pointsfaktor;
+                    $playoffmode = isset($_POST['xplayoffmode']) && is_numeric($_POST['xplayoffmode']) ? $_POST['xplayoffmode'] : $playoffmode;
                 }
                 $favteam = isset($_POST['xfavteam']) ? trim($_POST['xfavteam']) : $favteam;
                 $selteam = isset($_POST['xselteam']) ? trim($_POST['xselteam']) : $selteam;
@@ -78,6 +79,7 @@ if ($file != '') {
                     } else {
                         $klfin = isset($_POST['xklfin']) ? 1 : 0;
                         $playdown = isset($_POST['xplaydown']) ? 1 : 0;
+                        $playoffmode = isset($_POST['xplayoffmode']) ? $_POST['xplayoffmode'] : 0;
                     }
 
                     $urlt = isset($_POST['xurlt']) ? 1 : 0;
@@ -207,21 +209,21 @@ if ($file != '') {
     if ($show == 0) {
         if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) {
             ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end"><input class="form-control" type="text" name="xtitel" maxlength="60" value="<?php echo $titel; ?>" ></div>
             <div class="col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[118]; ?>"><?php echo $text[113]; ?></acronym></div>
           </div><?php if ($lmtype == 0) { ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end"><input class="form-control" type="text" name="xnamepkt" maxlength="60" value="<?php if ($namepkt == '') { echo $text[37]; } else { echo $namepkt; } ?>" ></div>
             <div class="col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[66]; ?>"><?php echo $text[65] . ' ' . $text[37]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end"><input class="form-control" type="text" name="xnametor" maxlength="60" value="<?php if ($nametor == '') { echo $text[38]; } else { echo $nametor; } ?>" ></div>
             <div class="col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[66]; ?>"><?php echo $text[65] . ' ' . $text[38]; ?></acronym></div>
           </div><?php
             }
             ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end">
               <select class="form-control" name="xpointsfaktor" >
                 <option value="1"<?php if ($pointsfaktor == 1) echo ' selected'; ?>><?php echo $text[553] ?></option>
@@ -232,7 +234,7 @@ if ($file != '') {
             </div>
             <div class="col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[558]; ?>"><?php echo $text[557]; ?> <?php echo $text[37]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end">
               <select class="form-control" name="xgoalfaktor" >
                 <option value="1"<?php if ($goalfaktor == 1) echo ' selected'; ?>><?php echo $text[553] ?></option>
@@ -245,7 +247,7 @@ if ($file != '') {
           </div><?php
         }
         ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end">
               <select class="form-control" name="xfavteam" ><?php
         for ($y = 0; $y <= $anzteams; $y++) {
@@ -257,7 +259,7 @@ if ($file != '') {
             </div>
             <div class="col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[190]; ?>"><?php echo $text[189]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end">
               <select class="form-control" name="xselteam" ><?php
         for ($y = 0; $y <= $anzteams; $y++) {
@@ -269,7 +271,7 @@ if ($file != '') {
             </div>
             <div class="col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[195]; ?>"><?php echo $text[194]; ?></acronym></div>
           </div><?php if ($lmtype == 0) { ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end">
               <select class="form-control" name="xstat1" ><?php
             for ($y = 0; $y <= $anzteams; $y++) {
@@ -281,7 +283,7 @@ if ($file != '') {
             </div>
             <div class="col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[197]; ?>"><?php echo $text[196]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-7 md:col-3 md:offset-2 text-end"><select class="form-control" name="xstat2" ><?php
             for ($y = 0; $y <= $anzteams; $y++) {
                 ?>
@@ -291,24 +293,34 @@ if ($file != '') {
               </select>
             </div>
           </div><?php }
+        if ($lmtype == 1) { ?>
+          <div class="row pb-1 align-items-center">
+            <div class="col-3 offset-2 text-end">
+              <select class="form-control" name="xplayoffmode" onChange="dolmoedit()">
+                <option value="0"<?php if ($playoffmode == 0) echo ' selected'; ?>><?php echo $text[802] ?></option>
+                <option value="1"<?php if ($playoffmode == 1) echo ' selected'; ?>><?php echo $text[803] ?></option>
+              </select>
+            </div>
+            <div class="col-5 text-start"><?php echo $text[800]; ?></div>
+          <?php }
     } elseif ($show == 2) {
         if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) { ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[570]; ?>"><?php echo $text[569]; ?></acronym></div>
             <div class="col-1"><input type="checkbox" class="check" name="xenablegamesort" <?php if ($enablegamesort == 1) { echo ' checked'; } ?>></div>
           </div><?php
             if ($lmtype == 1) {
                 ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[418]; ?>"><?php echo $text[417]; ?></acronym></div>
             <div class="col-1"><input type="checkbox" class="check" name="xklfin" <?php if ($klfin == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[552]; ?>"><?php echo $text[551]; ?></acronym></div>
             <div class="col-1"><input type="checkbox" class="check" name="xplaydown" <?php if ($playdown == 1) { echo ' checked'; } ?>></div>
           </div><?php }
             if ($lmtype == 0) { ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[400]; ?>"><?php echo $text[399]; ?></acronym></div>
             <div class="col-6 md:col-3">
               <select class="form-control" name="xonrun" >
@@ -324,21 +336,21 @@ if ($file != '') {
               </select>
             </div>
           </div><?php } ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[254]; ?>"><?php echo $text[253]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xdatm" <?php if ($datm == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[252]; ?>"><?php echo $text[251]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xdats" <?php if ($dats == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1"><?php
+          <div class="row pb-1 align-items-center"><?php
             if ($lmtype == 0 && $tabonres == 0) {
                 ?>
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="ritopght" data-bs-title="<?php echo $text[512]; ?>"><?php echo $text[10]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xergebnis" <?php if ($ergebnis == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[513]; ?>"><?php echo $text[16]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xtabelle" <?php if ($tabelle == 1) { echo ' checked'; } ?>></div><?php
             }
@@ -354,104 +366,104 @@ if ($file != '') {
             }
             ?>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[256]; ?>"><?php echo $text[255]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xdatc" <?php if ($datc == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[511]; ?>"><?php echo $text[12]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xplan" <?php if ($plan == 1) { echo ' checked'; } ?>></div>
           </div>
-	  <div class="row pb-1">
+	  <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end"><?php echo $text['stats'][0]; ?></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xstats" <?php if ($stats == 1) { echo ' checked'; } ?>></div>
           </div><?php if ($lmtype == 0) { ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[468]; ?>"><?php echo $text[467]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xkreuz" <?php if ($kreuz == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[238]; ?>"><?php echo $text[237]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xkurve" <?php if ($kurve == 1) { echo ' checked'; } ?>></div>
           </div><?php
             }
             if ($einspieler == 1) {
                 ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text['spieler'][19]; ?>"><?php echo $text['spieler'][18]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xmittore" <?php if ($mittore == 1) { echo ' checked'; } ?>></div>
           </div><?php
             }
             if ($lmtype == 0) {
                 ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[514]; ?>"><?php echo $text[18]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xligastats" <?php if ($ligastats == 1) { echo ' checked'; } ?>></div>
           </div><?php
             }
             ?>
-          <div class="row p-2">
+          <div class="row p-2 align-items-center">
             <div class="col"><strong><?php echo $text[264]; ?></strong></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="rtopight" data-bs-title="<?php echo $text[268]; ?>"><?php echo $text[267]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xurlt" <?php if ($urlt == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-6 md:col-4 text-end " data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="<?php echo $text[266]; ?>"><?php echo $text[265]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xurlb" <?php if ($urlb == 1) { echo ' checked'; } ?>></div>
           </div><?php }
     } elseif ($show == 3) {
         if (($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) && $lmtype == 0) { ?>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-1 offset-2 text-end"><input type="checkbox" class="check" name="xminus" <?php if ($minus == 2) { echo ' checked'; } ?>></div>
             <div class="col-8 md:col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[180]; ?>"><?php echo $text[179]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-1 offset-2 text-end"><input type="checkbox" class="check" name="xspez" <?php if ($spez == 1) { echo ' checked'; } ?>></div>
             <div class="col-8 md:col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[185]; ?>"><?php echo $text[184]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-1 offset-2 text-end"><input type="checkbox" class="check" name="xhidr" <?php if ($hidr == 1) { echo ' checked'; } ?>></div>
             <div class="col-8 md:col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[242]; ?>"><?php echo $text[241]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-1 offset-2 text-end"><input type="checkbox" class="check" name="xdirekt" <?php if ($direkt == 1) { echo ' checked'; } ?>></div>
             <div class="col-8 md:col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[187]; ?>"><?php echo $text[186]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-1 offset-2 text-end"><input type="checkbox" class="check" name="xkegel" <?php if ($kegel == 1) { echo ' checked'; } ?>></div>
             <div class="col-8 md:col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[396]; ?>"><?php echo $text[395]; ?></acronym></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-1 offset-2 text-end"><input type="checkbox" class="check" name="xhands" <?php if ($hands == 1) { echo ' checked'; } ?>></div>
             <div class="col-8 md:col-auto " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[408]; ?>"><?php echo $text[407]; ?></acronym></div>
           </div>
-          <div class="row p-2">
+          <div class="row p-2 align-items-center">
             <div class="col"><strong><?php echo $text[198]; ?></strong></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col">
               <div>
-                <div class="row pb-1">
+                <div class="row pb-1 align-items-center">
                   <div class="col-5"></div>
                   <div class="col-1 text-center " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[199]; ?>"><?php echo $text[34]; ?></acronym></div>
                   <div class="col-1 text-center " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[200]; ?>"><?php echo $text[35]; ?></acronym></div>
                   <div class="col-1 text-center " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[201]; ?>"><?php echo $text[36]; ?></acronym></div>
                 </div>
-                <div class="row pb-1">
+                <div class="row pb-1 align-items-center">
                   <div class="col-5 text-end"><?php echo $text[202]; ?></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xpns"  value=<?php echo $pns ?>></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xpnu"  value=<?php echo $pnu ?>></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xpnn"  value=<?php echo $pnn ?>></div>
                 </div>
-                <div class="row pb-1">
+                <div class="row pb-1 align-items-center">
                   <div class="col-5 text-end"><?php echo $text[203]; ?></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xpxs"  value=<?php echo $pxs ?>></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xpxu"  value=<?php echo $pxu ?>></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xpxn"  value=<?php echo $pxn ?>></div>
                 </div>
-                <div class="row pb-1">
+                <div class="row pb-1 align-items-center">
                   <div class="col-5 text-end"><?php echo $text[204]; ?></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xpps"  value=<?php echo $pps ?>></div>
                   <div class="col-1"><input class="form-control w-4" type="number" name="xppu"  value=<?php echo $ppu ?>></div>
@@ -462,25 +474,25 @@ if ($file != '') {
           </div><?php }
     } elseif ($show == 4) {
         if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) { ?>
-          <div class="row p-2">
+          <div class="row p-2 align-items-center">
             <div class="col"><strong><?php echo $text[264]; ?></strong></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-10 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[494]; ?>"><?php echo $text[493]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xeinhinrueck" <?php if ($einhinrueck == 1) { echo ' checked'; } ?>></div>
           </div>
-           <div class="row pb-1">
+           <div class="row pb-1 align-items-center">
             <div class="col-10 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[566]; ?>"><?php echo $text[565]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xeinheimausw" <?php if ($einheimausw == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row p-2">
+          <div class="row p-2 align-items-center">
             <div class="col"><strong><?php echo $text[378]; ?></strong></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-10 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[380]; ?>"><?php echo $text[379]; ?></acronym></div>
             <div class="col-auto"><input type="checkbox" class="check" name="xchamp" <?php if ($champ == 1) { echo ' checked'; } ?>></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
           <div class="col-8 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[382]; ?>"><?php echo $text[381]; ?></acronym></div>
             <div class="col-auto"><select class="form-control" name="xanzcl" ><?php
             for ($i = 0; $i < 5; $i++) {
@@ -491,7 +503,7 @@ if ($file != '') {
               </select>
             </div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
           <div class="col-8 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[384]; ?>"><?php echo $text[383]; ?></acronym></div>
             <div class="col-auto">
               <select class="form-control" name="xanzck" ><?php
@@ -503,7 +515,7 @@ if ($file != '') {
               </select>
             </div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
           <div class="col-8 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[386]; ?>"><?php echo $text[385]; ?></acronym></div>
             <div class="col-auto">
               <select class="form-control" name="xanzuc" ><?php
@@ -515,7 +527,7 @@ if ($file != '') {
               </select>
             </div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-8 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[394]; ?>"><?php echo $text[393]; ?></acronym></div>
             <div class="col-auto">
               <select class="form-control" name="xanzar" ><?php
@@ -527,7 +539,7 @@ if ($file != '') {
               </select>
             </div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-8 md:col-6 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[388]; ?>"><?php echo $text[387]; ?></acronym></div>
             <div class="col-auto">
               <select class="form-control" name="xanzab" ><?php
@@ -547,11 +559,11 @@ if ($file != '') {
           <div class="row">
             <div class="col fg-danger"><?php echo getMessage($text[561], TRUE); ?></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-5 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[275] ?>"><?php echo $text[274]; ?></acronym></div>
             <div class="col-1"><input class="form-control w-4" type="number" name="xanzst" size="3" maxlength="3" value="<?php echo $anzst ?>"></div>
           </div>
-          <div class="row pb-1">
+          <div class="row pb-1 align-items-center">
             <div class="col-5 text-end " data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="<?php echo $text[278] ?>"><?php echo $text[277]; ?></acronym></div>
             <div class="col-1"><input class="form-control w-4" type="number" name="xanzsp" size="2" maxlength="2" value="<?php echo $anzsp ?>"></div>
           </div>        
