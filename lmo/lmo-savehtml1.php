@@ -105,9 +105,9 @@ if ($lmtype == 0) {
           <tr>
             <td><?php echo $dum1 ?></td>
             <td align="right"><?php echo $heimteam ?></td>
-            <td><?php echo HTML_icon($heimteam, 'teams'); ?></td>
+            <td><?php echo HTML_icon($heimteam, 'teams', 'small'); ?></td>
             <td>-</td>
-            <td><?php echo HTML_icon($gastteam, 'teams'); ?></td>
+            <td><?php echo HTML_icon($gastteam, 'teams', 'small'); ?></td>
             <td><?php echo $gastteam ?></td>
             <td align="right"><?php echo $heimtore ?></td>
             <td>:</td>
@@ -187,7 +187,7 @@ if ($lmtype == 0) {
 ?>
     <tr>
       <td align="right"><?php echo $platz ?></td>
-      <td><?php echo HTML_icon($teamname, 'teams'); ?></td>
+      <td><?php echo HTML_icon($teamname, 'teams', 'small'); ?></td>
       <td><?php echo $teamname ?></td>
       <td align="right"><?php echo $spieleteam ?></td>
       <td align="right"><?php echo $pluspunkte ?>
