@@ -166,8 +166,13 @@ if ($file != '') {
                                 $dmn1 = datefmt_format($fmt, $dt->setTimeStamp((int) $mterm[$j][$i][$n]));
                             }
                         }
-                        echo "<div class='col-1'>" . applyFactor($goala[$j][$i][$n], $goalfaktor);
+                        if ($m > 0 && $goala[$j][$i][$n] != "_") {
+                            echo "<div class='col-1'>" . applyFactor($goala[$j][$i][$n], $goalfaktor);
                         ?> : <?php echo applyFactor($goalb[$j][$i][$n], $goalfaktor); ?> <?php echo $mspez[$j][$i][$n]; ?><?php
+                        } else {
+                            $k = round($modus[$j] / 2) - 1;;
+                            echo "<div class='col-$k'></div>";
+                        }
                         if ($modus[$j] == 1)
                             echo "</div><div class='col-2'>";
                         /** Mannschaftsicons finden */
