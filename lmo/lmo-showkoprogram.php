@@ -33,11 +33,11 @@ if ($file != '') {
         if ($i != $selteam) {
             ?>
       <a href="<?php echo $addp . $i ?>" data-bs-toggle='tooltip' data-bs-placement='top' title="<?php echo $text[23] . ' ' . $teams[$i] ?>">
-          <?php echo HTML_smallTeamIcon($file, $teams[$i], " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]); ?>
+          <?php echo HTML_icon($teams[$i], "teams", "small", " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]); ?>
       </a>
     <?php
         } else {
-            echo HTML_smallTeamIcon($file, $teams[$i], " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]);
+            echo HTML_icon($teams[$i], "teams", "small", " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]);
         }
         echo '<br>';
     }
@@ -100,7 +100,7 @@ if ($file != '') {
                         echo "<div class='col-2 text-end d-none xl:d-block'>";
                     }
                     echo $heim1 . $teams[$teama[$j][$i]] . $heim2 . $urlta;
-                    echo '&nbsp;&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " title='" . $teams[$teama[$j][$i]] . "'");
+                    echo '&nbsp;&nbsp;' . HTML_icon($teams[$teama[$j][$i]], "teams", "small", " title='" . $teams[$teama[$j][$i]] . "'");
                     echo ' </div>';
                     // medium home
                     if ($m == 1) {
@@ -111,7 +111,7 @@ if ($file != '') {
                         echo "<div class='col-2 text-end text-nowrap d-none md:d-block lg:d-block xl:d-none'>";
                     }
                     echo $heim1 . $teamm[$teama[$j][$i]] . $heim2 . $urlta;
-                    echo '&nbsp;&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " title='" . $teams[$teama[$j][$i]] . "'");
+                    echo '&nbsp;&nbsp;' . HTML_icon($teams[$teama[$j][$i]], "teams", "small", " title='" . $teams[$teama[$j][$i]] . "'");
                     echo ' </div>';
                     // small home
                     if ($m == 1) {
@@ -122,7 +122,7 @@ if ($file != '') {
                         echo "<div class='col-2 text-nowrap md:d-none'>";
                     }
                     echo $heim1 . $teamk[$teama[$j][$i]] . $heim2 . $urlta;
-                    echo '&nbsp;&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " title='" . $teams[$teama[$j][$i]] . "'");
+                    echo '&nbsp;&nbsp;' . HTML_icon($teams[$teama[$j][$i]], "teams", "small", " title='" . $teams[$teama[$j][$i]] . "'");
                     echo ' </div>';
                     // large guest
                     if ($m == 2) {
@@ -132,7 +132,7 @@ if ($file != '') {
                     } else {
                         echo "<div class='col-2 d-none text-nowrap xl:d-block'>";
                     }
-                    echo HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
+                    echo HTML_icon($teams[$teamb[$j][$i]], "teams", "small", " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
                     echo $gast1 . $teams[$teamb[$j][$i]] . $gast2 . $urltb;
                     echo ' </div>';
                     // medium guest
@@ -143,7 +143,7 @@ if ($file != '') {
                     } else {
                         echo "<div class='col-2 d-none text-nowrap md:d-block lg:d-block xl:d-none'>";
                     }
-                    echo HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
+                    echo HTML_icon($teams[$teamb[$j][$i]], "teams", "small", " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
                     echo $gast1 . $teamm[$teamb[$j][$i]] . $gast2 . $urltb;
                     echo ' </div>';
                     // small guest
@@ -154,7 +154,7 @@ if ($file != '') {
                     } else {
                         echo "<div class='col-2 text-nowrap md:d-none'>";
                     }
-                    echo HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
+                    echo HTML_icon($teams[$teamb[$j][$i]], "teams", "small", " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
                     echo $gast1 . $teamk[$teamb[$j][$i]] . $gast2 . $urltb;
                     echo ' </div>';
                     for ($n = 0; $n < $modus[$j]; $n++) {
@@ -179,8 +179,8 @@ if ($file != '') {
                         $lmo_teamaicon = '';
                         $lmo_teambicon = '';
                         if ($urlb == 1 || $mnote[$j][$i][$n] != '') {
-                            $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " style='vertical-align: middle;' title='$teama[$j][$i]'");
-                            $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " style='vertical-align: middle;' title='$teamb[$j][$i]'");
+                            $lmo_teamaicon = HTML_icon($teams[$teama[$j][$i]], "teams", "small", " style='vertical-align: middle;' title='$teama[$j][$i]'");
+                            $lmo_teambicon = HTML_icon($teams[$teamb[$j][$i]], "teams", "small", " style='vertical-align: middle;' title='$teamb[$j][$i]'");
                         }
                         /** Spielbericht verlinken */
                         if ($urlb == 1) {
@@ -215,11 +215,11 @@ if ($file != '') {
         if ($i != $selteam) {
             ?>
             <a href="<?php echo $addp . $i ?>" title="<?php echo $text[23] . ' ' . $teams[$i] ?>">
-                <?php echo HTML_smallTeamIcon($file, $teams[$i], " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]); ?>
+                <?php echo HTML_icon($teams[$i], "teams", "small", " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]); ?>
             </a>
             <?php
         } else {
-            echo HTML_smallTeamIcon($file, $teams[$i], " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]);
+            echo HTML_icon($teams[$i], "teams", "small", " style='vertical-align: middle;' title='$teams[$i]'", $teamk[$i]);
         }
         echo '<br>';
     }

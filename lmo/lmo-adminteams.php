@@ -298,7 +298,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
         }
         /** Mannschaftswappen */
         ?>
-            <div class="col-1"><?php echo HTML_smallTeamIcon($file, $teams[$i], " title='$teams[$i]'", $teams[$i]); ?></div>
+            <div class="col-1"><?php echo HTML_icon($teams[$i], "teams", "small", " title='$teams[$i]'", $teams[$i]); ?></div>
           </div>
 <?php
     }

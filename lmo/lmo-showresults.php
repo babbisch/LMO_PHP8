@@ -81,7 +81,7 @@ foreach ($datsort as $key => $val) {
     <div class="col-3 text-end d-none lg:d-block">
     <?php
     echo $heim1 . $teams[$teama[$st - 1][$i]] . $heim2;
-    echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], " alt=''");
+    echo '&nbsp;' . HTML_icon($teams[$teama[$st - 1][$i]], "teams", "small", " alt=''");
     ?>
     </div>
     <div class="col-3 text-end lg:d-none">
@@ -105,7 +105,7 @@ foreach ($datsort as $key => $val) {
     ?>
     <div class="col-3 d-none lg:d-block">- &nbsp; &nbsp;
     <?php
-    echo HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], " alt=''") . '&nbsp;';
+    echo HTML_icon($teams[$teamb[$st - 1][$i]], "teams", "small", " alt=''") . '&nbsp;';
     echo $gast1 . $teams[$teamb[$st - 1][$i]] . $gast2;
     ?>
     </div>
@@ -126,8 +126,8 @@ foreach ($datsort as $key => $val) {
         $lmo_teamaicon = '';
         $lmo_teambicon = '';
         if ($urlb == 1 || $mnote[$st - 1][$i] != '' || $msieg[$st - 1][$i] > 0) {
-            $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], " style='vertical-align: middle;'");
-            $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], " style='vertical-align: middle;'");
+            $lmo_teamaicon = HTML_icon($teams[$teama[$st - 1][$i]], "teams", "small", " style='vertical-align: middle;'");
+            $lmo_teambicon = HTML_icon($teams[$teamb[$st - 1][$i]], "teams", "small", " style='vertical-align: middle;'");
         }
         /** Spielbericht verlinken */
         if ($urlb == 1) {
@@ -214,7 +214,7 @@ if ($einspielfrei == 1) {
                 echo '</a>';
             }
 
-            echo '&nbsp;' . HTML_smallTeamIcon($file, $teams[$hoy8], " alt=''");
+            echo '&nbsp;' . HTML_icon($teams[$hoy8], "teams", "small", " alt=''");
         }
     }
     ?></div> 

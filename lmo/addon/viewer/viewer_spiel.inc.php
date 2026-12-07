@@ -41,10 +41,10 @@ foreach ($fav_team[$i] as $akt_team) {
         // TeamIcons
         $Heim = $partie->heim->name;
         $Gast = $partie->gast->name;
-        $template->setVariable('Iconheim', HTML_smallTeamIcon($Heim, " title='" . $myPartie->heim->mittel . "'", $myPartie->heim->kurz));
-        $template->setVariable('Icongast', HTML_smallTeamIcon($Gast, " title='" . $myPartie->gast->mittel . "'", $myPartie->gast->kurz));
-        $template->setVariable('IconBigheim', HTML_bigTeamIcon($Heim, " title='" . $myPartie->heim->mittel . "'", $myPartie->heim->kurz));
-        $template->setVariable('IconBiggast', HTML_bigTeamIcon($Gast, " title='" . $myPartie->gast->mittel . "'", $myPartie->gast->kurz));
+        $template->setVariable('Iconheim', HTML_icon($Heim, "teams", "small", " title='" . $myPartie->heim->mittel . "'", $myPartie->heim->kurz));
+        $template->setVariable('Icongast', HTML_icon($Gast, "teams", "small", " title='" . $myPartie->gast->mittel . "'", $myPartie->gast->kurz));
+        $template->setVariable('IconBigheim', HTML_icon($Heim, "teams", "big", " title='" . $myPartie->heim->mittel . "'", $myPartie->heim->kurz));
+        $template->setVariable('IconBiggast', HTML_icon($Gast, "teams", "big", " title='" . $myPartie->gast->mittel . "'", $myPartie->gast->kurz));
         // Ende TeamIcons
 
         $mhp_link_s = '';

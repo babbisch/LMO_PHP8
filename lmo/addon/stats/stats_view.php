@@ -186,10 +186,10 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
                 $template->setVariable('Gast', $yPartie->gast->name);
                 $template->setVariable('GastMittel', $yPartie->gast->mittel);
                 $template->setVariable('GastKurz', $yPartie->gast->kurz);
-                $template->setVariable('IconHeim', HTML_smallTeamIcon($yPartie->heim->name, "alt='$a' width='24'"));
-                $template->setVariable('IconHeimBig', HTML_bigTeamIcon($yPartie->heim->name, "alt='$a' width='48'"));
-                $template->setVariable('IconGast', HTML_smallTeamIcon($yPartie->gast->name, "alt='$b' width='24'"));
-                $template->setVariable('IconGastBig', HTML_bigTeamIcon($yPartie->gast->name, "alt='$b' width='48'"));
+                $template->setVariable('IconHeim', HTML_icon($yPartie->heim->name, "teams", "small", "alt='$a' width='24'"));
+                $template->setVariable('IconHeimBig', HTML_icon($yPartie->heim->name, "teams", "big", "alt='$a' width='48'"));
+                $template->setVariable('IconGast', HTML_icon($yPartie->gast->name, "teams", "small", "alt='$b' width='24'"));
+                $template->setVariable('IconGastBig', HTML_icon($yPartie->gast->name, "teams", "big", "alt='$b' width='48'"));
                 $template->setVariable('Tore', $yPartie->hToreString() . ' : ' . $yPartie->gToreString());
                 $template->setVariable('SpielEnde', $yPartie->spielEndeString($text));
                 $SpBer_link = $yPartie->reportUrl;
@@ -245,11 +245,11 @@ for ($i = 1; $i <= $anzahl_ligen; $i++) {
                     $template->setVariable('Heim', $yPartie->heim->name);
                     $template->setVariable('HeimMittel', $yPartie->heim->mittel);
                     $template->setVariable('HeimKurz', $yPartie->heim->kurz);
-                    $template->setVariable('IconHeim', HTML_smallTeamIcon($yPartie->heim->name, "alt='$a' width='24'"));
+                    $template->setVariable('IconHeim', HTML_icon($yPartie->heim->name, "teams", "small",  "alt='$a' width='24'"));
                     $template->setVariable('Gast', $yPartie->gast->name);
                     $template->setVariable('GastMittel', $yPartie->gast->mittel);
                     $template->setVariable('GastKurz', $yPartie->gast->kurz);
-                    $template->setVariable('IconGast', HTML_smallTeamIcon($yPartie->gast->name, "alt='$b' width='24'"));
+                    $template->setVariable('IconGast', HTML_icon($yPartie->gast->name, "teams", "small", "alt='$b' width='24'"));
                     $template->setVariable('Tore', $yPartie->hToreString() . ' : ' . $yPartie->gToreString());
                     $template->setVariable('SpielEnde', $yPartie->spielEndeString($text));
                     $SpBer_link = $yPartie->reportUrl;

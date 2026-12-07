@@ -66,11 +66,11 @@ function showTeam($sidel, $sider, $c) {
     
     if (($c > 0 && ${'goal' . $sidel}[$st - 1][$i][$n] != "_") || $c == 0) {
         // Team A
-        $return .= "<div class='col-2 text-end d-none xl:d-block'>" . $heim1 . $teams[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sidel}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
+        $return .= "<div class='col-2 text-end d-none xl:d-block'>" . $heim1 . $teams[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '&nbsp;' . HTML_icon($teams[${'team' . $sidel}[$st - 1][$i]], "teams", "small", " alt='' width='24'") . '&nbsp;</div>';
         $return .= "<div class='col-2 text-end xl:d-none'>" . $heim1 . $teamk[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '</div>';
 
         // Team B
-        $return .= "<div class='col-2 d-none xl:d-block'>" . $gast1 . $teams[${'team' . $sider}[$st - 1][$i]] . $gast2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sider}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
+        $return .= "<div class='col-2 d-none xl:d-block'>" . $gast1 . $teams[${'team' . $sider}[$st - 1][$i]] . $gast2 . '&nbsp;' . HTML_icon($teams[${'team' . $sider}[$st - 1][$i]], "teams", "small", " alt='' width='24'") . '&nbsp;</div>';
         $return .= "<div class='col-2 xl:d-none'>" . $gast1 . $teamk[${'team' . $sider}[$st - 1][$i]] . $gast2 . '</div>';
 
         // Results
@@ -190,8 +190,8 @@ if ($file != '') {
                 $lmo_teamaicon = '';
                 $lmo_teambicon = '';
                 if ($urlb == 1 || $mnote[$st - 1][$i][$n] != '') {
-                    $lmo_teamaicon = HTML_smallTeamIcon($file, $teams[$teama[$st - 1][$i]], " title='" . $teams[$teama[$st - 1][$i]] . '');
-                    $lmo_teambicon = HTML_smallTeamIcon($file, $teams[$teamb[$st - 1][$i]], " title='" . $teams[$teamb[$st - 1][$i]] . '');
+                    $lmo_teamaicon = HTML_icon($teams[$teama[$st - 1][$i]], "teams", "small", " title='" . $teams[$teama[$st - 1][$i]] . '');
+                    $lmo_teambicon = HTML_icon($teams[$teamb[$st - 1][$i]], "teams", "small", " title='" . $teams[$teamb[$st - 1][$i]] . '');
                 }
                 /** Spielbericht verlinken */
                 if ($urlb == 1) {
