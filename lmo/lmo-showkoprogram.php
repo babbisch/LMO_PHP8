@@ -47,7 +47,7 @@ if ($file != '') {
       <div class="container" id="koprogram">
       <?php
     if ($selteam == 0) {
-        echo "<div class='row justify-content-center'><div class='col text-center'><br/>" . $text[24] . '<br/></div></div>';
+        echo "<div class='row justify-content-center p-3'><div class='col text-center'>" . $text[24] . '</div></div>';
     } else {
         for ($j = 0; $j < $anzst; $j++) {
             for ($i = 0; $i < (($anzteams / 2) + 1); $i++) {
@@ -104,55 +104,55 @@ if ($file != '') {
                     echo ' </div>';
                     // medium home
                     if ($m == 1) {
-                        echo "<div class='col-2 fg-success text-end d-none md:d-block lg:d-block xl:d-none'>";
+                        echo "<div class='col-2 fg-success text-nowrap text-end d-none md:d-block lg:d-block xl:d-none'>";
                     } elseif ($m == 2) {
-                        echo "<div class='col-2 fg-danger text-end d-none md:d-block lg:d-block xl:d-none'>";
+                        echo "<div class='col-2 fg-danger text-nowrap text-end d-none md:d-block lg:d-block xl:d-none'>";
                     } else {
-                        echo "<div class='col-2 text-end d-none md:d-block lg:d-block xl:d-none'>";
+                        echo "<div class='col-2 text-end text-nowrap d-none md:d-block lg:d-block xl:d-none'>";
                     }
                     echo $heim1 . $teamm[$teama[$j][$i]] . $heim2 . $urlta;
                     echo '&nbsp;&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " title='" . $teams[$teama[$j][$i]] . "'");
                     echo ' </div>';
                     // small home
                     if ($m == 1) {
-                        echo "<div class='col-2 fg-success md:d-none'>";
+                        echo "<div class='col-2 fg-success text-nowrap md:d-none'>";
                     } elseif ($m == 2) {
-                        echo "<div class='col-2 fg-danger md:d-none'>";
+                        echo "<div class='col-2 fg-danger text-nowrap md:d-none'>";
                     } else {
-                        echo "<div class='col-2 md:d-none'>";
+                        echo "<div class='col-2 text-nowrap md:d-none'>";
                     }
                     echo $heim1 . $teamk[$teama[$j][$i]] . $heim2 . $urlta;
                     echo '&nbsp;&nbsp;' . HTML_smallTeamIcon($file, $teams[$teama[$j][$i]], " title='" . $teams[$teama[$j][$i]] . "'");
                     echo ' </div>';
                     // large guest
                     if ($m == 2) {
-                        echo "<div class='col-2 fg-success d-none xl:d-block'>";
+                        echo "<div class='col-2 fg-success text-nowrap d-none xl:d-block'>";
                     } elseif ($m == 1) {
-                        echo "<div class='col-2 fg-danger d-none xl:d-block'>";
+                        echo "<div class='col-2 fg-danger text-nowrap d-none xl:d-block'>";
                     } else {
-                        echo "<div class='col-2 d-none xl:d-block'>";
+                        echo "<div class='col-2 d-none text-nowrap xl:d-block'>";
                     }
                     echo HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
                     echo $gast1 . $teams[$teamb[$j][$i]] . $gast2 . $urltb;
                     echo ' </div>';
                     // medium guest
                     if ($m == 2) {
-                        echo "<div class='col-2 fg-success d-none md:d-block lg:d-block xl:d-none'>";
+                        echo "<div class='col-2 fg-success text-nowrap d-none md:d-block lg:d-block xl:d-none'>";
                     } elseif ($m == 1) {
-                        echo "<div class='col-2 fg-danger d-none md:d-block lg:d-block xl:d-none'>";
+                        echo "<div class='col-2 fg-danger text-nowrap d-none md:d-block lg:d-block xl:d-none'>";
                     } else {
-                        echo "<div class='col-2 d-none md:d-block lg:d-block xl:d-none'>";
+                        echo "<div class='col-2 d-none text-nowrap md:d-block lg:d-block xl:d-none'>";
                     }
                     echo HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
                     echo $gast1 . $teamm[$teamb[$j][$i]] . $gast2 . $urltb;
                     echo ' </div>';
                     // small guest
                     if ($m == 2) {
-                        echo "<div class='col-2 fg-success md:d-none'>";
+                        echo "<div class='col-2 fg-success text-nowrap md:d-none'>";
                     } elseif ($m == 1) {
-                        echo "<div class='col-2 fg-danger md:d-none'>";
+                        echo "<div class='col-2 fg-danger text-nowrap md:d-none'>";
                     } else {
-                        echo "<div class='col-2 md:d-none'>";
+                        echo "<div class='col-2 text-nowrap md:d-none'>";
                     }
                     echo HTML_smallTeamIcon($file, $teams[$teamb[$j][$i]], " title='" . $teams[$teamb[$j][$i]] . "'") . '&nbsp;';
                     echo $gast1 . $teamk[$teamb[$j][$i]] . $gast2 . $urltb;
@@ -170,11 +170,11 @@ if ($file != '') {
                             echo "<div class='col-1'>" . applyFactor($goala[$j][$i][$n], $goalfaktor);
                         ?> : <?php echo applyFactor($goalb[$j][$i][$n], $goalfaktor); ?> <?php echo $mspez[$j][$i][$n]; ?><?php
                         } else {
-                            $k = round($modus[$j] / 2) - 1;;
-                            echo "<div class='col-$k'></div>";
+                            $k = round($modus[$j] / 2) - 1;
+                            echo "<div class='col-$k'>";
                         }
                         if ($modus[$j] == 1)
-                            echo "</div><div class='col-2'>";
+                            echo "</div><div class='col-2>";
                         /** Mannschaftsicons finden */
                         $lmo_teamaicon = '';
                         $lmo_teambicon = '';
