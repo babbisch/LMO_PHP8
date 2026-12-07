@@ -21,7 +21,7 @@
  */
 
 function showTeam($sidel, $sider, $c) {
-    global $color, $plan, $goalfaktor, $favteam, $addp;
+    global $color, $plan, $goalfaktor, $favteam, $addp, $modus;
     global $teama, $teamb, $teams, $goala, $goalb, $mspez;
     global $st, $i, $n;
     $return = $heim1 = $heim2 = $gast1 = $gast2 = $color = '';
@@ -44,8 +44,6 @@ function showTeam($sidel, $sider, $c) {
     if ($plan == 1) {
         $heim2 .= '</a>';
     }
-    $return .= "<div class='col-2 text-end d-none xl:d-block'>" . $heim1 . $teams[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sidel}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
-    $return .= "<div class='col-2 text-end xl:d-none'>" . $heim1 . $teamk[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '</div>';
 
     // Team B
     if ($c == 2) {
@@ -65,13 +63,23 @@ function showTeam($sidel, $sider, $c) {
     if ($plan == 1) {
         $gast2 .= '</a>';
     }
-    $return .= "<div class='col-2 d-none xl:d-block'>" . $gast1 . $teams[${'team' . $sider}[$st - 1][$i]] . $gast2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sider}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
-    $return .= "<div class='col-2 xl:d-none'>" . $gast1 . $teamk[${'team' . $sider}[$st - 1][$i]] . $gast2 . '</div>';
+    
+    if (($c > 0 && ${'goal' . $sidel}[$st - 1][$i][$n] != "_") || $c == 0) {
+        // Team A
+        $return .= "<div class='col-2 text-end d-none xl:d-block'>" . $heim1 . $teams[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sidel}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
+        $return .= "<div class='col-2 text-end xl:d-none'>" . $heim1 . $teamk[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '</div>';
 
-    // Results
-    $return .= "<div class='col-1 d-none xl:d-block'>" . applyFactor(${'goal' . $sidel}[$st - 1][$i][$n], $goalfaktor) . ' : ' . applyFactor(${'goal' . $sider}[$st - 1][$i][$n], $goalfaktor) . ' ' . $mspez[$st - 1][$i][$n] . '</div>';
-    $return .= "<div class='col-3 xl:d-none'>" . applyFactor(${'goal' . $sidel}[$st - 1][$i][$n], $goalfaktor) . ' : ' . applyFactor(${'goal' . $sider}[$st - 1][$i][$n], $goalfaktor) . ' ' . $mspez[$st - 1][$i][$n] . '</div>';
+        // Team B
+        $return .= "<div class='col-2 d-none xl:d-block'>" . $gast1 . $teams[${'team' . $sider}[$st - 1][$i]] . $gast2 . '&nbsp;' . HTML_smallTeamIcon($file, $teams[${'team' . $sider}[$st - 1][$i]], " alt='' width='24'") . '&nbsp;</div>';
+        $return .= "<div class='col-2 xl:d-none'>" . $gast1 . $teamk[${'team' . $sider}[$st - 1][$i]] . $gast2 . '</div>';
 
+        // Results
+        $return .= "<div class='col-1 d-none xl:d-block'>" . applyFactor(${'goal' . $sidel}[$st - 1][$i][$n], $goalfaktor) . ' : ' . applyFactor(${'goal' . $sider}[$st - 1][$i][$n], $goalfaktor) . ' ' . $mspez[$st - 1][$i][$n] . '</div>';
+        $return .= "<div class='col-3 xl:d-none'>" . applyFactor(${'goal' . $sidel}[$st - 1][$i][$n], $goalfaktor) . ' : ' . applyFactor(${'goal' . $sider}[$st - 1][$i][$n], $goalfaktor) . ' ' . $mspez[$st - 1][$i][$n] . '</div>';
+    } else {
+        $return .= "<div class='col-5 d-none xl:d-block'></div>";
+        $return .= "<div class='col-7 xl:d-none'></div>";
+    }
     return $return;
 }
     
@@ -195,7 +203,8 @@ if ($file != '') {
                     }
                 }
                 /** Stats Addon */
-                include (PATH_TO_ADDONDIR . '/stats/lmo-showresults.inc.php');
+                if ($goala[$st - 1][$i][$n] != "_")
+                    include (PATH_TO_ADDONDIR . '/stats/lmo-showresults.inc.php');
                 /** Notizen anzeigen */
                 if ($mnote[$st - 1][$i][$n] != '') {
                     // Allgemeine Notiz
