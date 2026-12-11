@@ -174,7 +174,7 @@ if ($file != '') {
                             echo "<div class='col-$k'>";
                         }
                         if ($modus[$j] == 1)
-                            echo "</div><div class='col-2>";
+                            echo "</div><div class='col-1'>";
                         /** Mannschaftsicons finden */
                         $lmo_teamaicon = '';
                         $lmo_teambicon = '';
