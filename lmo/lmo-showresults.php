@@ -19,7 +19,7 @@
  *
  * $Id$
  */
-echo "<div class='text-center'><strong>" . $st . '. ' . $text[2];
+echo "<div class='text-center fw-bold'>" . $st . '. ' . $text[2];
 if ($dats == 1) {
     if ($datum1[$st - 1] != '') {
         echo ' ' . $text[3] . ' ' . $datum1[$st - 1];
@@ -29,7 +29,7 @@ if ($dats == 1) {
     }
 }
 ?>
-</strong></div>
+</div>
 <div id="showresults"><?php
 // Wenn Spieltermine angegeben und Sortierung eingeschaltet, dann nach Datum sortieren
 $datsort = $mterm[$st - 1];
