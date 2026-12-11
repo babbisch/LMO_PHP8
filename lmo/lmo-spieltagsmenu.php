@@ -1,4 +1,3 @@
-<!--div id="showspieltagsmenu"-->
   <div class="row p-2">
     <div class="col d-flex justify-content-center"><?php
 if (isset($anzst)) {
@@ -58,4 +57,3 @@ if (isset($anzst)) {
 ?>
     </div>
   </div>
-<!--/div-->
