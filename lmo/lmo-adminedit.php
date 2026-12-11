@@ -365,8 +365,8 @@ if ($file != '') {
     }
     if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) {
         ?>
-               <?php echo $text[3] ?> <input class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xdatum1" tabindex="1" maxlength="10" value="<?php echo $datum1[$st - 1]; ?>">
-               <?php echo $text[4] ?> <input class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xdatum2" tabindex="2" maxlength="10" value="<?php echo $datum2[$st - 1]; ?>"><?php
+               <?php echo $text[3] ?> <input class="form-control w-7" type="text" name="xdatum1" tabindex="1" maxlength="10" value="<?php echo $datum1[$st - 1]; ?>">
+               <?php echo $text[4] ?> <input class="form-control w-7" type="text" name="xdatum2" tabindex="2" maxlength="10" value="<?php echo $datum2[$st - 1]; ?>"><?php
     }
     ?>
             </div>
@@ -421,8 +421,8 @@ if ($file != '') {
             }
             ?>
             <div class="col-2 d-none lg:d-block">
-              <input title="<?php echo $text[122] ?>" class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xatdat<?php echo $i; ?>" tabindex="<?php echo $i; ?>3" maxlength="10" value="<?php echo $dum1; ?>" onChange="dolmoedit()">
-              <input title="<?php echo $text[123] ?>" class="form-control w-4" type="text" name="xattim<?php echo $i; ?>" tabindex="<?php echo $i; ?>4" maxlength="5" value="<?php echo $dum2; ?>" onChange="dolmoedit()">
+              <input title="<?php echo $text[122] ?>" class="form-control w-7" type="text" name="xatdat<?php echo $i; ?>" tabindex="<?php echo $i; ?>3" maxlength="10" value="<?php echo $dum1; ?>"">
+              <input title="<?php echo $text[123] ?>" class="form-control w-4" type="text" name="xattim<?php echo $i; ?>" tabindex="<?php echo $i; ?>4" maxlength="5" value="<?php echo $dum2; ?>"">
             </div>
             <div class="col-2 d-none lg:d-block"><?php
             if ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert'] == 1) {
@@ -575,8 +575,8 @@ if ($file != '') {
                 }
                 ?>
             <div class="col-2 d-none md:d-block">
-              <input title="<?php echo $text[122] ?>" class="form-control w-7" type="text" data-bs-toggle="datepicker" name="xatdat<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>3" maxlength="10" value="<?php echo $dum1; ?>" onChange="dolmoedit()">
-              <input title="<?php echo $text[123] ?>" class="form-control w-4" type="text" name="xattim<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>4" maxlength="5" value="<?php echo $dum2; ?>" onChange="dolmoedit()">
+              <input title="<?php echo $text[122] ?>" class="form-control w-7" type="text" name="xatdat<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>3" maxlength="10" value="<?php echo $dum1; ?>">
+              <input title="<?php echo $text[123] ?>" class="form-control w-4" type="text" name="xattim<?php echo $i . $n; ?>" tabindex="<?php echo $i . $n; ?>4" maxlength="5" value="<?php echo $dum2; ?>">
             </div>
             <?php
 
