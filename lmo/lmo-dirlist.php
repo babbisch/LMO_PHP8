@@ -122,22 +122,20 @@ if (isset($_SESSION['liga_sort_direction']) && $_SESSION['liga_sort_direction'] 
 ?>
 
 <div id="dirlist">
-	<div class="row">
-		<div class="col-4 offset-1 d-none lg:d-block"><b><?php echo $text[529]; ?></b></div>
-		<div class="col-auto offset-4 lg:d-none"><b><?php echo $text[529]; ?></b></div>
+	<div class="row fw-bold">
+		<div class="col-3 offset-3 d-none lg:d-block"><?php echo $text[529]; ?></div>
 		<?php
         if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] > 0) {
             ?>
 		<div class="col-2 d-none lg:d-block"><b><?php echo $text[531]; ?></b></div><?php
         }
         ?>
-		<div class="col-2 d-none lg:d-block"><b><?php echo $text[2] . '/' . $text[370]; ?></b></div>
-		<div class="col-2 d-none lg:d-block"><b><?php echo $text[530]; ?></b></div>
+		<div class="col-2 d-none lg:d-block"><?php echo $text[2] . '/' . $text[370]; ?></div>
+		<div class="col-2 d-none lg:d-block"><?php echo $text[530]; ?></div>
 	</div>
 <?php foreach ($ligadatei as $liga) { ?>
 	<div class="row">
-		<div class="col-4 offset-1 d-none lg:d-block"><a href="<?php echo $addi . $subdir . $liga['file_name'] . '&amp;st=' . $liga['aktueller_spieltag'] ?>"><?php echo HTML_icon($liga['icon'], "liga", "small", " title='" . $liga['liga_name'] . "'"); ?><?php echo $liga['liga_name'] ?></a></div>
-		<div class="col-auto offset-4 lg:d-none"><a href="<?php echo $addi . $subdir . $liga['file_name'] . '&amp;st=' . $liga['aktueller_spieltag'] ?>"><?php echo $liga['liga_name'] ?></a></div>
+		<div class="col-3 offset-3 d-none lg:d-block"><a href="<?php echo $addi . $subdir . $liga['file_name'] . '&amp;st=' . $liga['aktueller_spieltag'] ?>"><?php echo HTML_icon($liga['icon'], "liga", "small", " title='" . $liga['liga_name'] . "'"); ?><?php echo $liga['liga_name'] ?></a></div>
 		<?php
         if (isset($_SESSION['lmouserok']) && $_SESSION['lmouserok'] > 0) {
             ?>
