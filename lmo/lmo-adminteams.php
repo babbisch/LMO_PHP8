@@ -327,7 +327,7 @@ if ($file != '' && ($_SESSION['lmouserok'] == 2 || $_SESSION['lmouserokerweitert
 ?>
   <div class="row p-3">
     <div class="col">
-      <a class="btn-solid btn-sm theme-secndary" href="<?php echo $addr ?>-3" onclick="return chklmolink();" title="<?php echo $text[339] ?>"><?php echo $text[338] ?></a>
+      <a class="btn-solid btn-sm theme-secndary" href="<?php echo $addr ?>-3" title="<?php echo $text[339] ?>"><?php echo $text[338] ?></a>
     </div>
   </div>
 <?php

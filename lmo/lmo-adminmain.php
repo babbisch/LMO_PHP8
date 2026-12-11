@@ -52,46 +52,46 @@ if ($action == 'admin') {
     echo "\n<ul class='nav nav-pills'>\n";
     if ($_SESSION['lmouserok'] == 2) {
         if ($todo != 'new') {
-            echo "<li class='nav-item'><a href='{$adda}new&amp;newpage={$newpage}' onclick='return chklmolink();' class='nav-link'>{$text[78]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}new&amp;newpage={$newpage}' class='nav-link'>{$text[78]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[78]</a></li>\n";
         }
         if ($todo != 'open') {
-            echo "<li class='nav-item'><a href='{$adda}open&amp;subdir=" . $subdir . "' onclick='return chklmolink();' class='nav-link'>{$text[80]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}open&amp;subdir=" . $subdir . "' class='nav-link'>{$text[80]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[80]</a></li>\n";
         }
         if ($todo != 'delete') {
-            echo "<li class='nav-item'><a href='{$adda}delete' onclick='return chklmolink();' class='nav-link'>{$text[82]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}delete' class='nav-link'>{$text[82]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[82]</a></li>\n";
         }
         if ($file != '') {
             if (($todo != 'edit') && ($todo != 'tabs')) {
-                echo "<li class='nav-item'><a href='{$adda}edit&amp;file={$file}' onclick='return chklmolink();' class='nav-link'>{$text[90]}</a></li>\n";
+                echo "<li class='nav-item'><a href='{$adda}edit&amp;file={$file}' class='nav-link'>{$text[90]}</a></li>\n";
             } else {
                 echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[90]</a></li>\n";
             }
         }
         if ($todo != 'upload') {
-            echo "<li class='nav-item'><a href='{$adda}upload' onclick='return chklmolink();' class='nav-link'>{$text[84]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}upload' class='nav-link'>{$text[84]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[84]</a></li>\n";
         }
         if ($todo != 'download') {
-            echo "<li class='nav-item'><a href='{$adda}download' onclick='return chklmolink();' class='nav-link'>{$text[314]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}download' class='nav-link'>{$text[314]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[314]</a></li>\n";
         }
         if (($todo != 'options') && ($todo != 'addons') && ($todo != 'user') && ($todo != 'design')) {
-            echo "<li class='nav-item'><a href='{$adda}options' onclick='return chklmolink();' class='nav-link'>{$text[86]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}options' class='nav-link'>{$text[86]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[86]</a></li>\n";
         }
         /* Tippspiel-Addon */
         if ($eintippspiel == 1) {
             if (($todo != 'tipp') && ($todo != 'tippemail') && ($todo != 'tippuser') && ($todo != 'tippuseredit') && ($todo != 'tippoptions')) {
-                echo "<li class='nav-item'><a href='{$adda}tipp' onclick='return chklmolink();' class='nav-link'>{$text['tipp'][0]}</a></li>\n";
+                echo "<li class='nav-item'><a href='{$adda}tipp' class='nav-link'>{$text['tipp'][0]}</a></li>\n";
             } else {
                 echo "<li class='nav-item'><a href='#' class='nav-link active'>" . $text['tipp'][0] . "</a></li>\n";
             }
@@ -99,43 +99,43 @@ if ($action == 'admin') {
         /* Tippspiel-Addon */
         /* Viewer-Addon */
         if (($todo != 'vieweroptions')) {
-            echo "<li class='nav-item'><a href='{$adda}vieweroptions' onclick='return chklmolink();' class='nav-link'>{$text['viewer'][20]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}vieweroptions' class='nav-link'>{$text['viewer'][20]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>" . $text['viewer'][20] . "</a></li>\n";
         }
         /* Viewer-Addon */
         /* Stats-Addon */
         if (($todo != 'stats')) {
-            echo "<li class='nav-item'><a href='{$adda}stats' onclick='return chklmolink();' title='{$text['stats'][0]}' class='nav-link'>{$text['stats'][0]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}stats' title='{$text['stats'][0]}' class='nav-link'>{$text['stats'][0]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>" . $text['stats'][0] . "</a></li>\n";
         }
         if (($todo != 'archive')) {
-            echo "<li class='nav-item'><a href='{$adda}archive' onclick='return chklmolink();' title='{$text['stats'][7]}' class='nav-link'>{$text['stats'][7]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}archive' title='{$text['stats'][7]}' class='nav-link'>{$text['stats'][7]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>" . $text['stats'][7] . "</a></li>\n";
         }
         /* Stats-Addon */
     } elseif ($_SESSION['lmouserok'] == 1) {
         if ($todo != 'open') {
-            echo "<li class='nav-item'><a href='{$adda}open' onclick='return chklmolink();' class='nav-link'>{$text[80]}</a></li>\n";
+            echo "<li class='nav-item'><a href='{$adda}open' class='nav-link'>{$text[80]}</a></li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[80]</a></li>\n";
         }
         if ($file != '') {
             if (($todo != 'edit') && ($todo != 'tabs')) {
-                echo "<li class='nav-item'><a href='{$adda}edit&amp;file={$file}' onclick='return chklmolink();' class='nav-link'>{$text[90]}</a></li>\n";
+                echo "<li class='nav-item'><a href='{$adda}edit&amp;file={$file}' class='nav-link'>{$text[90]}</a></li>\n";
             } else {
                 echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[90]</a></li>\n";
             }
         }
         if ($todo != 'download') {
-            echo "<li class='nav-item'><a href='{$adda}download' onclick='return chklmolink();' class='nav-link'>{$text[314]}</a><li>\n";
+            echo "<li class='nav-item'><a href='{$adda}download' class='nav-link'>{$text[314]}</a><li>\n";
         } else {
             echo "<li class='nav-item'><a href='#' class='nav-link active'>$text[314]</a></li>\n";
         }
     }
-    echo "<li class='nav-item'><a href='{$adda}logout' onclick='return chklmolink();' class='nav-link'>{$text[88]}</a></li>\n";
+    echo "<li class='nav-item'><a href='{$adda}logout' class='nav-link'>{$text[88]}</a></li>\n";
     ?>
       </ul>
 </nav><?php
