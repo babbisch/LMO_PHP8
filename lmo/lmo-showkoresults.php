@@ -67,11 +67,11 @@ function showTeam($sidel, $sider, $c) {
     if (($c > 0 && ${'goal' . $sidel}[$st - 1][$i][$n] != "_") || $c == 0) {
         // Team A
         $return .= "<div class='col-2 text-end d-none xl:d-block'>" . $heim1 . $teams[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '&nbsp;' . HTML_icon($teams[${'team' . $sidel}[$st - 1][$i]], "teams", "small", " alt=''") . '&nbsp;</div>';
-        $return .= "<div class='col-2 text-end xl:d-none'>" . $heim1 . $teamk[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '</div>';
+        $return .= "<div class='col-2 text-end xl:d-none'>" . $heim1 . $teams[${'team' . $sidel}[$st - 1][$i]] . $heim2 . '</div>';
 
         // Team B
         $return .= "<div class='col-2 d-none xl:d-block'>" . $gast1 . $teams[${'team' . $sider}[$st - 1][$i]] . $gast2 . '&nbsp;' . HTML_icon($teams[${'team' . $sider}[$st - 1][$i]], "teams", "small", " alt=''") . '&nbsp;</div>';
-        $return .= "<div class='col-2 xl:d-none'>" . $gast1 . $teamk[${'team' . $sider}[$st - 1][$i]] . $gast2 . '</div>';
+        $return .= "<div class='col-2 xl:d-none'>" . $gast1 . $teams[${'team' . $sider}[$st - 1][$i]] . $gast2 . '</div>';
 
         // Results
         $return .= "<div class='col-1 d-none xl:d-block'>" . applyFactor(${'goal' . $sidel}[$st - 1][$i][$n], $goalfaktor) . ' : ' . applyFactor(${'goal' . $sider}[$st - 1][$i][$n], $goalfaktor) . ' ' . $mspez[$st - 1][$i][$n] . '</div>';
@@ -99,9 +99,9 @@ if ($file != '') {
   <div class="row">
     <div class="col text-center"><?php include (PATH_TO_LMO . '/lmo-spieltagsmenu.php'); ?></div>
   </div>
-  <div class="row text-center">
+  <div class="row text-center fw-bold">
     <div class="col p-2">
-      <strong><?php
+      <?php
     if ($st == $anzst) {
         $j = $text[374];
     } elseif ($st == $anzst - 1) {
@@ -124,7 +124,6 @@ if ($file != '') {
         }
     }
     ?>
-      </strong>
     </div>
   </div><?php
     $datsort = $mterm[$st - 1];
