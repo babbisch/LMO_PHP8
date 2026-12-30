@@ -37,7 +37,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
     $spalten = array();  // Spaltenbezeichnung
     $data = array();  // Daten
     $typ = array();  // Spaltentyp (TRUE=String)
-    $spalten = fgetcsv($filepointer, 10000, '#');  // Zeile mit Spaltenbezeichnern
+    $spalten = fgetcsv($filepointer, 10000, '#', escape: "");  // Zeile mit Spaltenbezeichnern
     $formel = FALSE;
     for ($i = 0; $i < count($spalten); $i++) {
         if (strstr($spalten[$i], '*_*-*')) {
@@ -49,7 +49,7 @@ if (is_readable($filename) && $filepointer = fopen($filename, 'r+b')) {
         }
     }
     if ($formel)
-        fgetcsv($filepointer, 10000, '#');  // Zeile mit Formeln
+        fgetcsv($filepointer, 10000, '#', escape: "");  // Zeile mit Formeln
 
     $linkspalte = array_search($text['spieler'][32], $spalten);  // Linkunterstützung aktiviert?
 
